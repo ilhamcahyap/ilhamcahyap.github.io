@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ilham Cahya Purnama, mahasiswa Fisika UPI</title>
-<meta name="description" content="Portofolio Ilham Cahya Purnama, mahasiswa S1 Fisika FPMIPA UPI Bandung: minat riset, Web Mekanika, jadwal kuliah, dan galeri.">
+<meta name="description" content="Portofolio Ilham Cahya Purnama, mahasiswa S1 Fisika FPMIPA UPI Bandung: minat riset, proyek, jadwal kuliah, dan galeri.">
 <meta name="theme-color" content="#eaeef0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,19 +108,31 @@ blockquote .w{will-change:opacity,filter}
 .trk ul{display:flex;align-items:center;gap:36px;padding-right:36px;font-size:clamp(26px,3.6vw,52px);font-weight:300;letter-spacing:-.03em;white-space:nowrap}
 .trk canvas{width:150px;height:64px;border-radius:32px;background:#1b262d}
 
-/* web mekanika */
-.mek{position:relative;background:var(--dark);color:var(--on-dark);min-height:max(640px,100svh);display:grid;align-items:center;overflow:hidden}
-#pend{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.mek .wrap{position:relative;pointer-events:none;padding:96px 0}
-.mek .wrap>*{pointer-events:auto;max-width:460px}
-.mek h2{margin-bottom:24px}
-.mek p{font-size:19px;line-height:1.5}
-.mek .note{font-size:16px;color:var(--muted-dark);margin-top:36px}
-.mek .act{margin-top:30px}
-.sisa{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:16px}
-.ctr{display:inline-flex;height:1.2em;line-height:1.2;overflow:hidden;font-size:34px;font-weight:300;margin:0 .12em}
-.ctr b{display:block;width:.64em;text-align:center;font-weight:inherit;transition:transform .5s var(--ease)}
-.ctr i{display:block;font-style:normal;height:1.2em}
+/* proyek: satu orbit, gambar tiga proyek mengitari judulnya */
+.mek{position:relative;background:var(--dark);color:var(--on-dark);height:100svh;min-height:680px;overflow:hidden}
+.judul{position:absolute;z-index:100;left:50%;top:var(--oy,50%);translate:-50% -50%;width:max-content;text-align:center;pointer-events:none}
+.judul a{pointer-events:auto}
+.mek h2{margin-bottom:clamp(14px,2.4svh,24px)}
+.nama{display:flex;justify-content:center;gap:0 28px}
+.nama a{font-size:19px;transition:opacity .3s}
+.nama.ada a:not(.ini){opacity:.4}
+.orbit{position:absolute;inset:0;isolation:isolate;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.orbit.tarik,.orbit.tarik *{cursor:grabbing}
+.orbit h2{transition:opacity .3s}
+.orbit.baca h2{opacity:.35}
+.lin{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:currentColor;stroke-opacity:.2}
+.lin.depan{z-index:105}
+.sat{position:absolute;left:0;top:0;width:calc(var(--sat,160px)*var(--r,1));opacity:0;will-change:transform;cursor:pointer}
+.sat img{width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sat.pilih img{transform:scale(1.08)}
+.kartu{position:absolute;z-index:500;left:0;top:0;width:min(300px,100% - 2*var(--gut));padding:18px 20px 20px;background:var(--bg);color:var(--ink);cursor:auto;visibility:hidden;opacity:0;scale:.95;transform-origin:var(--ax,0) var(--ay,50%);transition:opacity .2s,scale .3s var(--ease),visibility 0s .2s}
+.kartu.on{visibility:visible;opacity:1;scale:1;transition:opacity .2s,scale .3s var(--ease),translate .45s var(--ease)}
+.kartu h3{font-size:27px;font-weight:350;letter-spacing:-.025em;line-height:1.1}
+.kartu p{margin:10px 0 18px;font-size:16px;line-height:1.48}
+.kartu .btn{min-height:46px;padding:0 20px}
+.kartu .btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kartu .btn .ic{transition:transform .3s var(--ease)}
+.kartu .btn:hover .ic{transform:translate(3px,-3px)}
 
 /* jadwal */
 .days{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 8px;margin-bottom:clamp(36px,6svh,60px)}
@@ -190,9 +202,8 @@ footer{padding:0 0 32px;color:var(--muted);font-size:15px}
 @media (max-width:900px){
   .nav ul{display:none}
   .open{display:block}
-  .mek{align-items:start}
-  .mek .wrap{padding:96px 0 min(120vw,600px)}
   .kul li{grid-template-columns:150px minmax(0,1fr) auto}
+  .nama{flex-direction:column;align-items:center}
 }
 @media (max-width:640px),(max-aspect-ratio:1/1){
   .hero{--n:min((100vw - 2*var(--gut))/4.25,12svh);--d:clamp(150px,(100svh - 191px - var(--n)*2.8)/1.2,min(80vw,36svh));grid-template:auto max(var(--d)*1.2 + 10px,100svh - var(--nav) - 120px - var(--n)*2.85) auto auto/minmax(0,1fr);justify-items:center;padding:calc(var(--nav) + 4px) var(--g) 0}
@@ -209,6 +220,7 @@ footer{padding:0 0 32px;color:var(--muted);font-size:15px}
   .quote{padding:18svh 0 12svh}
   .edu{font-size:16px}
   .dawai{height:96px}
+  .mek{min-height:600px;max-height:820px}
   .row .wrap{display:block;padding-bottom:22px;min-height:0}
   .row h3{height:84px;display:flex;align-items:center}
   .band{inset:0 0 auto;height:84px}
@@ -235,7 +247,7 @@ footer{padding:0 0 32px;color:var(--muted);font-size:15px}
     <ul id="links">
       <li class="glide" id="glide" aria-hidden="true"></li>
       <li><a href="#minat">Minat</a></li>
-      <li><a href="#mekanika">Web Mekanika</a></li>
+      <li><a href="#proyek">Proyek</a></li>
       <li><a href="#jadwal">Jadwal</a></li>
       <li><a href="#galeri">Galeri</a></li>
       <li><a href="#kontak">Kontak</a></li>
@@ -273,14 +285,29 @@ footer{padding:0 0 32px;color:var(--muted);font-size:15px}
   </div>
 </section>
 
-<section class="mek" id="mekanika">
-  <canvas id="pend" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h2 class="float">Web Mekanika</h2>
-    <p>Aplikasi web untuk mencoba simulasi mekanika dan dinamika gerak langsung di browser.</p>
-    <div class="act"><a class="btn solid" data-magnet href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener">Buka Web Mekanika <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a></div>
-    <p class="note">19 pendulum di sini beda panjang dan dilepas bersamaan. Ayunannya serempak lagi setiap 60 detik.</p>
-    <div class="sisa"><span aria-hidden="true">Serempak lagi dalam <span class="ctr" id="ctr"></span> detik</span><button class="txt" id="lepas" type="button">Lepas ulang</button></div>
+<section class="mek" id="proyek">
+  <div class="orbit" id="orb">
+    <div class="judul">
+      <h2 class="float">Proyek</h2>
+      <ul class="nama" id="daftar">
+        <li><a class="txt" data-p="siaga" data-b="Buka situsnya" href="https://siagalongsor.web.id/" target="_blank" rel="noopener">SIAGA Longsor</a><p class="sr">Data kerawanan longsor, curah hujan, dan peringatan cuaca BMKG untuk 5.957 desa dan kelurahan di Jawa Barat. Saya membuatnya bersama empat rekan di Fisika UPI.</p></li>
+        <li><a class="txt" data-p="cek" data-b="Buka di Telegram" href="https://t.me/cekinfopalsubot" target="_blank" rel="noopener">CekInfoBot</a><p class="sr">Bot Telegram yang memeriksa hoaks, tautan penipuan, dan berkas .apk di grup keluarga, lalu membalas dengan santun beserta sumbernya.</p></li>
+        <li><a class="txt" data-p="mekanika" data-b="Buka aplikasinya" href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener">Web Mekanika</a><p class="sr">Simulasi mekanika yang bisa dicoba di browser, misalnya bola di atas piringan berputar, proyektil, dan bandul Foucault.</p></li>
+      </ul>
+    </div>
+    <a class="sat" data-p="siaga" style="--r:1.205" href="https://siagalongsor.web.id/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/siaga-1.webp" alt="" width="488" height="336" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="cek" style="--r:0.996" href="https://t.me/cekinfopalsubot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/cek-1.webp" alt="" width="400" height="403" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="mekanika" style="--r:1.000" href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/mekanika-1.webp" alt="" width="405" height="405" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="siaga" style="--r:1.159" href="https://siagalongsor.web.id/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/siaga-5.webp" alt="" width="470" height="350" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="cek" style="--r:0.911" href="https://t.me/cekinfopalsubot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/cek-2.webp" alt="" width="400" height="482" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="mekanika" style="--r:1.259" href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/mekanika-3.webp" alt="" width="510" height="322" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="siaga" style="--r:1.341" href="https://siagalongsor.web.id/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/siaga-6.webp" alt="" width="543" height="302" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="cek" style="--r:0.961" href="https://t.me/cekinfopalsubot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/cek-4.webp" alt="" width="400" height="433" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="mekanika" style="--r:0.960" href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/mekanika-2.webp" alt="" width="389" height="422" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="siaga" style="--r:1.265" href="https://siagalongsor.web.id/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/siaga-0.webp" alt="" width="600" height="375" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="cek" style="--r:0.928" href="https://t.me/cekinfopalsubot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/cek-3.webp" alt="" width="400" height="464" loading="lazy" decoding="async" draggable="false"></a>
+    <a class="sat" data-p="mekanika" style="--r:1.265" href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/mekanika-7.webp" alt="" width="512" height="320" loading="lazy" decoding="async" draggable="false"></a>
+    <div class="kartu" id="kartu" aria-hidden="true"><h3></h3><p></p><a class="btn" href="https://siagalongsor.web.id/" target="_blank" rel="noopener" tabindex="-1" draggable="false"><span></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a></div>
   </div>
 </section>
 
@@ -327,7 +354,7 @@ footer{padding:0 0 32px;color:var(--muted);font-size:15px}
     <div class="bar"><span class="brand">ilhamcp511</span><button class="open" id="close" type="button">Tutup</button></div>
     <ul>
       <li style="--i:0"><a href="#minat">Minat</a></li>
-      <li style="--i:1"><a href="#mekanika">Web Mekanika</a></li>
+      <li style="--i:1"><a href="#proyek">Proyek</a></li>
       <li style="--i:2"><a href="#jadwal">Jadwal</a></li>
       <li style="--i:3"><a href="#galeri">Galeri</a></li>
       <li style="--i:4"><a href="#kontak">Kontak</a></li>
@@ -417,7 +444,7 @@ const gulir=()=>{
   if(p!==kp){kp=p;const n=kata.length;kt.style.transform=`rotate(${((1-clamp(p*1.6))*2.4).toFixed(2)}deg)`;
     kata.forEach((w,i)=>{const q=clamp(p*(n+6)-i,0,6)/6;w.style.opacity=(.12+.88*q).toFixed(3);w.style.filter=q>=1?'none':`blur(${((1-q)*7).toFixed(1)}px)`})}
   $('#veil').classList.toggle('on',y>30);
-  const m=$('#mekanika').getBoundingClientRect();for(const n of[$('#nav'),$('#veil')])n.classList.toggle('dark',m.top<34&&m.bottom>34);
+  const m=$('#proyek').getBoundingClientRect();for(const n of[$('#nav'),$('#veil')])n.classList.toggle('dark',m.top<34&&m.bottom>34);
 };
 
 /* ---------- dawai pembatas: senar putih yang pecah jadi warna saat dipetik ---------- */
@@ -475,38 +502,62 @@ $$('.dawai').forEach(el=>{
     for(const r of rows)if(r.jalan){const w=r.trk.scrollWidth/3;r.x=(r.x+dt*70)%w;r.trk.style.transform=`translateX(${-r.x}px)`;gambar(r)}}});
 })();
 
-/* ---------- gelombang pendulum (Threads) ---------- */
+/* ---------- orbit (konsep Orbit Images): berputar, bisa diseret, berhenti dan menjelaskan saat gambarnya ditunjuk ---------- */
+const ruang=(W,H)=>{const hp=W<=900,sat=hp?clamp(W*.2,70,124):clamp(Math.min(W*.11,H*.185),104,170),a=74+sat*(hp?.4:.46),b=H-(hp?18:26)-sat*.64;
+  return{x:W/2,y:(a+b)/2,w:W/2-sat*(W<=640?.34:.72),h:(b-a)/2,rot:hp?-10:-11,sat}};
 (()=>{
-  const cv=$('#pend'),N=19,N0=24,TH=.5,G9=9.81; /* pendulum ke-i berayun 24+i kali dalam 60 detik */
-  const pd=[...Array(N)].map((_,i)=>{const T=60/(N0+i);return{w:TAU/T,L:G9*T*T/(4*Math.PI**2),z:(i/(N-1)-.5)*2.5,c:spek(i/(N-1)),s:i/(N-1)}});
-  let t=0,tarik=0,dari=null,yaw=.66,pit=.17,gt=[yaw,pit];
-  const sudut=(p,t)=>TH*Math.cos(p.w*t);
-  const ctr=$('#ctr');ctr.innerHTML=('<b>'+[...'0123456789'].map(d=>`<i>${d}</i>`).join('')+'</b>').repeat(2);
-  let angka=-1;const hitung=()=>{const s=Math.ceil(60-t%60);if(s===angka)return;angka=s;[...String(s).padStart(2,'0')].forEach((d,i)=>ctr.children[i].style.transform=`translateY(${-d*1.2}em)`)};
-  const draw=()=>{
-    const[c,W,H]=fit(cv);c.clearRect(0,0,W,H);const kecil=W<=900;
-    const S=kecil?Math.min(W*.8,430):Math.min(H*.76,W*.44,(W-540)*.76),cx=kecil?W*.52:W*(W<1200?.765:.735),cy=kecil?H-S*1.22:H*.5-S*.5;
-    const cY=Math.cos(yaw),sY=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit);
-    const pr=(x,y,z)=>{const X=x*cY+z*sY,Z=-x*sY+z*cY,Y=y*cP-Z*sP,D=y*sP+Z*cP,k=4.2/(4.2+D);return[cx+X*k*S*.52,cy-Y*k*S*.52,k,D]};
-    const pos=(p,a)=>pr(Math.sin(a)*p.L,-Math.cos(a)*p.L,p.z);
-    const ang=p=>dari?lerp(dari.get(p),TH,1-(1-tarik)**3):sudut(p,t);
-    /* batang */
-    const a=pr(0,0,-1.36),b=pr(0,0,1.36);c.strokeStyle='rgba(238,242,244,.75)';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
-    /* helai: posisi yang baru dilewati, dihubungkan jadi satu kurva */
-    if(!dari){const K=20;for(let k=K;k>=0;k--){const q=pd.map(p=>pos(p,sudut(p,t-k*.028))),g=c.createLinearGradient(q[0][0],q[0][1],q[N-1][0],q[N-1][1]),al=k?.34*(1-k/K)**1.6:.85;
-      for(let i=0;i<=6;i++)g.addColorStop(i/6,spek(i/6,al));c.strokeStyle=g;c.lineWidth=k?1:1.5;c.beginPath();c.moveTo(q[0][0],q[0][1]);
-      for(let i=1;i<N-1;i++)c.quadraticCurveTo(q[i][0],q[i][1],(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2);c.lineTo(q[N-1][0],q[N-1][1]);c.stroke()}}
-    pd.map(p=>({p,q:pos(p,ang(p)),o:pr(0,0,p.z)})).sort((x,y)=>y.q[3]-x.q[3]).forEach(({p,q,o})=>{
-      c.strokeStyle='rgba(238,242,244,.26)';c.lineWidth=1;c.beginPath();c.moveTo(o[0],o[1]);c.lineTo(q[0],q[1]);c.stroke();
-      const r=S*.0215*q[2],g=c.createRadialGradient(q[0]-r*.35,q[1]-r*.4,r*.1,q[0],q[1],r);g.addColorStop(0,'#fff');g.addColorStop(.35,p.c);g.addColorStop(1,spek(p.s,.78));c.fillStyle='#0c1216';c.beginPath();c.arc(q[0],q[1],r,0,TAU);c.fill();c.fillStyle=g;c.fill()});
-  };
-  $('#lepas').addEventListener('click',()=>{dari=new Map(pd.map(p=>[p,sudut(p,t)]));tarik=0;if(!moving){dari=null;t=0;hitung();draw()}});
-  const el=$('#mekanika');
-  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();gt=[.66+(e.clientX/r.width-.5)*.7,.17+((e.clientY-r.top)/r.height-.5)*.3]});
-  el.addEventListener('pointerleave',()=>gt=[.66,.17]);
-  mod({el,pd,size:()=>draw(),waktu:v=>v===undefined?t:t=v,still(){if(t<1)t=13.6;hitung();draw()},
-    step(dt){const k=1-Math.exp(-dt*3);yaw+=(gt[0]-yaw)*k;pit+=(gt[1]-pit)*k;
-      if(dari){tarik+=dt/1.1;if(tarik>=1){dari=null;t=0}}else t+=dt;hitung();draw()}});
+  const el=$('#orb'),K=$('#kartu'),N=$$('#daftar a'),S=$$('.sat',el),n=S.length,M=720,L=new Float32Array(M*2),DUR=72,R=S.map(()=>1),bulat=v=>v-Math.round(v);
+  el.insertAdjacentHTML('afterbegin','<svg class="lin" aria-hidden="true"><ellipse/></svg><svg class="lin depan" aria-hidden="true"><ellipse/></svg>');
+  let lap=0,man=0,luncur=0,laju=1,pil=-1,seret=null,masuk=-1,bekas=0,yT=0,yS=1,U=[],A=[],tm,jenis='mouse'; /* masuk: detik sejak tampil, -1 belum */
+  const di=u=>{const f=(u-Math.floor(u))*M,a=Math.floor(f)%M,b=(a+1)%M,t=f-Math.floor(f);return[lerp(L[a*2],L[b*2],t),lerp(L[a*2+1],L[b*2+1],t)]};
+  const render=()=>{
+    if(!U.length)return;const b=1-(1-clamp(masuk/1.3,0,1))**5,m=clamp(masuk/.45,0,1);
+    S.forEach((e,i)=>{const[x,y]=di(bulat(lap+man-i/n)*b),d=clamp((y-yT)/yS,-1,1),w=(d+1)/2,k=(1+.15*w-.225*(1-w))*(.7+.3*m);A[i]=[x,y,k]; /* 0 putaran = titik paling depan */
+      e.style.transform=`translate3d(${(x-U[i][0]/2).toFixed(2)}px,${(y-U[i][1]/2).toFixed(2)}px,0) scale(${k.toFixed(4)})`;
+      e.style.opacity=((d<0&&i!==pil?1+.3*d:1)*m*R[i]).toFixed(3);e.style.zIndex=(d<=0?10+Math.round((d+1)*80):110+Math.round(d*80))+(i===pil?200:0)})};
+  const size=()=>{
+    tutup();const q=ruang(el.clientWidth,el.clientHeight),r=q.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r),a2=q.w*q.w,b2=q.h*q.h,D=c**4-s**4;
+    const rx=Math.sqrt(Math.max(1,(c*c*a2-s*s*b2)/D)),ry=Math.sqrt(Math.max(1,(c*c*b2-s*s*a2)/D)),Z=1440,f=k=>{const a=k/Z*TAU,X=rx*Math.cos(a),Y=ry*Math.sin(a);return[q.x+X*c-Y*s,q.y+X*s+Y*c]};
+    let dp=0;for(let k=1;k<Z;k++)if(f(k)[1]>f(dp)[1])dp=k;
+    const j=[0];for(let k=0;k<Z;k++){const a=f(dp+k),b=f(dp+k+1);j.push(j[k]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
+    for(let i=0,k=0;i<M;i++){const t=j[Z]*i/M;while(j[k+1]<t)k++;const a=f(dp+k),b=f(dp+k+1),z=(t-j[k])/(j[k+1]-j[k]);L[i*2]=lerp(a[0],b[0],z);L[i*2+1]=lerp(a[1],b[1],z)}
+    yT=q.y;yS=q.h;el.style.setProperty('--sat',q.sat+'px');el.style.setProperty('--oy',q.y+'px');U=S.map(e=>[e.offsetWidth,e.offsetHeight]);
+    for(const e of $$('.lin ellipse',el))for(const[k,v]of Object.entries({cx:q.x,cy:q.y,rx,ry,transform:`rotate(${q.rot} ${q.x} ${q.y})`}))e.setAttribute(k,v);
+    $('.lin.depan',el).style.clipPath=`inset(${q.y}px -100vw -100vh -100vw)`;render()};
+  /* panel: menempel di sisi gambar, sedikit menindih supaya kursor bisa menyeberang */
+  const buka=i=>{
+    clearTimeout(tm);if(i===pil)return;S[pil]?.classList.remove('pilih');const p=S[i].dataset.p,a=N.find(a=>a.dataset.p===p);pil=i;S[i].classList.add('pilih');el.classList.add('baca');
+    $('#daftar').classList.add('ada');N.forEach(b=>b.classList.toggle('ini',b===a));
+    $('h3',K).textContent=a.textContent;$('p',K).textContent=a.nextElementSibling.textContent;const t=$('.btn',K);t.href=a.href;$('span',t).textContent=a.dataset.b;
+    const W=el.clientWidth,H=el.clientHeight,w=K.offsetWidth,h=K.offsetHeight,[x,y,k]=A[i],hw=U[i][0]*k*.54,hh=U[i][1]*k*.54,sisi=(W-w)/2;let X,Y;
+    if(W<=640){X=sisi;Y=y>H/2?y-hh-h+8:y+hh-8;K.style.setProperty('--ax',x-X+'px');K.style.setProperty('--ay',y>H/2?'100%':'0%')}
+    else{const kanan=x+hw-12+w<W-16;X=kanan?x+hw-12:x-hw+12-w;Y=y-h/2;K.style.setProperty('--ax',kanan?'0%':'100%');K.style.setProperty('--ay','50%')}
+    K.style.translate=`${Math.round(clamp(X,12,W-w-12))}px ${Math.round(clamp(Y,W>900?76:4,H-h-12))}px`;K.offsetWidth;K.classList.add('on');
+    if(!moving){S.forEach((e,j)=>R[j]=e.dataset.p===p?1:.2);render()}};
+  const tutup=()=>{clearTimeout(tm);if(pil<0)return;S[pil].classList.remove('pilih');pil=-1;K.classList.remove('on');el.classList.remove('baca');$('#daftar').classList.remove('ada');if(!moving){R.fill(1);render()}};
+  const nanti=()=>{clearTimeout(tm);tm=setTimeout(tutup,220)};
+  const rasio=()=>{const v=(di(3/M)[0]-di(-3/M)[0])/(6/M),m=yS*1.4;return Math.abs(v)<m?Math.sign(v||1)*m:v}; /* piksel per putaran di titik depan */
+  el.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||seret?.on||masuk<1||e.target.closest('.nama a'))return;const i=S.indexOf(e.target.closest('.sat'));if(i>=0)buka(i);else if(e.target.closest('.kartu'))clearTimeout(tm);else if(pil>=0)nanti()});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&pil>=0)nanti()});
+  el.addEventListener('pointerdown',e=>{jenis=e.pointerType;if(e.pointerType==='mouse'&&e.button||e.target.closest('.kartu,.nama a'))return;if(jenis!=='mouse'&&!e.target.closest('.sat'))tutup();seret={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,r:rasio(),j:[]}});
+  el.addEventListener('pointermove',e=>{const d=seret;if(!d||e.pointerId!==d.id)return;const x=e.clientX-d.x;
+    if(!d.on){if(Math.abs(x)<6)return;if(Math.abs(e.clientY-d.y)>Math.abs(x)){seret=null;return}d.on=true;d.a=x;d.m=man;luncur=0;tutup();try{el.setPointerCapture(d.id)}catch{}el.classList.add('tarik')}
+    man=d.m+(x-d.a)/d.r;const t=performance.now();d.j.push([t,x]);while(d.j.length>2&&t-d.j[0][0]>100)d.j.shift();if(!moving)render()});
+  const lepas=(e,batal)=>{const d=seret;if(!d||e.pointerId!==d.id)return;seret=null;if(!d.on)return;el.classList.remove('tarik');bekas=performance.now()+400;
+    const a=d.j[0],b=d.j.at(-1);if(moving&&!batal&&d.j.length>1&&b[0]>a[0]&&performance.now()-b[0]<80)luncur=clamp((b[1]-a[1])/(b[0]-a[0])*1000/d.r,-1.2,1.2)};
+  el.addEventListener('pointerup',e=>lepas(e));el.addEventListener('pointercancel',e=>lepas(e,true));
+  /* tetikus: klik membuka proyeknya. jari: ketukan menampilkan panel, tautannya ada di panel */
+  el.addEventListener('click',e=>{if(performance.now()<bekas){e.preventDefault();return}const i=S.indexOf(e.target.closest('.sat'));if(i<0||jenis==='mouse')return;e.preventDefault();i===pil?tutup():buka(i)});
+  N.forEach(a=>{const ini=()=>{if(masuk<1)return;let k=-1;S.forEach((e,i)=>{if(e.dataset.p===a.dataset.p&&(k<0||A[i][1]>A[k][1]))k=i});buka(k)};
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ini()});a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')nanti()});
+    a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))ini()});a.addEventListener('blur',nanti)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')tutup()});
+  mod({el,size,still(){masuk=2;R.forEach((_,i)=>R[i]=pil<0||S[i].dataset.p===S[pil].dataset.p?1:.2);render()},step(dt){
+    if(masuk<0){if(el.getBoundingClientRect().top>VH*.6)return;masuk=0}
+    masuk+=dt;const g=pil<0?null:S[pil].dataset.p,h=1-Math.exp(-dt/.12);
+    laju+=((g?0:1)-laju)*(1-Math.exp(-dt/(g?.08:.4)));S.forEach((e,i)=>R[i]+=((!g||e.dataset.p===g?1:.2)-R[i])*h);
+    if(g)luncur=0;if(!seret?.on){lap+=dt*laju/DUR;if(luncur){man+=luncur*dt;luncur*=Math.exp(-dt/.7);if(Math.abs(luncur)<.0004)luncur=0}}
+    render()}});
 })();
 
 /* ---------- jadwal (True Focus + Animated List) ---------- */
