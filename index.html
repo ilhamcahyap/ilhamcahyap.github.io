@@ -1,816 +1,620 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio akademik pribadi Ilham Cahya Purnama — pendidikan, penelitian, publikasi, proyek, galeri kegiatan, dan jadwal kuliah FPMIPA UPI.">
-  <title>ilhamcp511 — Academic Portfolio (Neo-Brutalism Style)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ilham Cahya Purnama, mahasiswa Fisika UPI</title>
+<meta name="description" content="Portofolio Ilham Cahya Purnama, mahasiswa S1 Fisika FPMIPA UPI Bandung: minat riset, Web Mekanika, jadwal kuliah, dan galeri.">
+<meta name="theme-color" content="#eaeef0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Halaman ini sengaja tanpa warna. Warna hanya datang dari spektrum, dan hanya saat ada yang bergerak. */
+:root{
+  --bg:#eaeef0; --ink:#10181d; --biru:#3f7be0; --muted:#54616a; --line:#cdd5d9; --dark:#0c1216; --on-dark:#eef2f4; --muted-dark:#98a6ae;
+  --spec:linear-gradient(90deg,#ff4238,#ff9a1f,#f5d90a,#2fc46b,#1fb6e8,#3566ff,#8a3ffc);
+  --gut:clamp(16px,4vw,56px); --nav:68px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.wrap{width:min(100% - 2*var(--gut),1360px);margin-inline:auto}
+.muted{color:var(--muted)}
+.ic{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2{font-weight:250;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(46px,7vw,104px)}
+.ch{display:inline-block;will-change:transform}
+.w{display:inline-block;white-space:nowrap}
 
-  <!-- Google Fonts: Archivo Black & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:26px;font-weight:550;white-space:nowrap;border:1px solid currentColor;transition:background .25s,color .25s,transform .5s var(--ease)}
+.btn:active{scale:.97}
+.btn.solid{background:var(--on-dark);color:var(--dark);border-color:var(--on-dark)}
+.btn.solid .ic{transition:transform .3s var(--ease)}
+.btn.solid:hover .ic{transform:translate(3px,-3px)}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:550;position:relative}
+.txt::after,.soc::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--spec);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.txt:hover::after,.txt:focus-visible::after,.soc:hover::after,.soc:focus-visible::after{transform:none;transform-origin:left}
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+/* navigasi */
+.veil{position:fixed;inset:0 0 auto;height:calc(var(--nav) + 36px);z-index:20;pointer-events:none;opacity:0;transition:opacity .4s}
+.veil.on{opacity:1}
+.veil::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg) 20%,transparent);opacity:.88;transition:opacity .35s}
+.veil::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--dark) 20%,transparent);opacity:0;transition:opacity .35s}
+.veil.dark::before{opacity:0}
+.veil.dark::after{opacity:.88}
+.veil i{position:absolute;inset:0}
+.veil i:nth-child(1){backdrop-filter:blur(1px);mask:linear-gradient(#000 70%,transparent)}
+.veil i:nth-child(2){backdrop-filter:blur(3px);mask:linear-gradient(#000 45%,transparent 85%)}
+.veil i:nth-child(3){backdrop-filter:blur(7px);mask:linear-gradient(#000 25%,transparent 65%)}
+.veil i:nth-child(4){backdrop-filter:blur(14px);mask:linear-gradient(#000 5%,transparent 48%)}
+.nav{position:fixed;inset:0 0 auto;z-index:21;height:var(--nav);transition:color .35s}
+.nav.dark{color:var(--on-dark)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-stretch:118%;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.nav ul{display:flex;position:relative}
+.nav li a{display:flex;align-items:center;height:40px;padding:0 16px;font-size:15px;font-weight:500;position:relative}
+.glide{position:absolute;left:0;top:0;height:40px;width:0;border-radius:20px;background:currentColor;opacity:.09;transition:transform .55s var(--ease),width .55s var(--ease)}
+.icb{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.icb:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.open{display:none;min-height:44px;padding:0 4px 0 12px;font-weight:550}
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Archivo Black"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            nb: {
-              bg: '#fcf8ee',
-              card: '#ffffff',
-              ink: '#121212',
-              yellow: '#ffde59',
-              orange: '#ff6b4a',
-              blue: '#54a0ff',
-              green: '#2ed573',
-              purple: '#c4b5fd',
-              cream: '#fffdf5',
-            }
-          },
-          boxShadow: {
-            'brutal': '4px 4px 0px #121212',
-            'brutal-lg': '7px 7px 0px #121212',
-            'brutal-xl': '12px 12px 0px #121212',
-          }
-        }
-      }
-    }
-  </script>
+/* hero: potret di lingkaran biru, kepala keluar sedikit di atasnya; nama satu baris di bawah */
+.hero{--g:max(var(--gut),(100vw - 1360px)/2);--h:max(560px,100svh);--n:min((100vw - 2*var(--g))/10.05,var(--h)*.17);--d:min(var(--h)*.56,40vw);min-height:var(--h);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto minmax(0,1fr);column-gap:24px;padding:0 var(--g) calc(var(--h)*.04)}
+h1{grid-area:2/1/3/4;justify-self:center;font-size:var(--n);line-height:1.1;white-space:nowrap;margin-top:calc(var(--h)*.035)}
+/* kotaknya lebih tinggi dari lingkaran: bagian atas memberi ruang rambut, bagian bawah memotong kaus mengikuti lengkungnya */
+.potret{grid-area:1/2;align-self:end;position:relative;width:var(--d);height:calc(var(--d)*1.2);border-radius:0 0 calc(var(--d)/2) calc(var(--d)/2);overflow:hidden}
+.potret::before{content:"";position:absolute;inset:auto 0 0;aspect-ratio:1;border-radius:50%;background:var(--biru)}
+.potret img{position:absolute;left:-9%;bottom:0;width:114%;max-width:none;height:auto}
+.potret img:not(.on){transform:translateY(102%)}
+.js .potret img{opacity:0}
+.role,.edu{align-self:center;padding-top:var(--nav)}
+.role{grid-area:1/1;font-size:clamp(19px,1.7vw,25px);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.rot{display:inline-flex;vertical-align:bottom;overflow:hidden;position:relative;font-weight:650;height:1.35em;transition:width .6s var(--ease);white-space:pre}
+.rot span{display:inline-block}
+.rot .lama{position:absolute;left:0;top:0;display:flex}
+.edu{grid-area:1/3;justify-self:end;display:grid;gap:20px;font-size:clamp(15px,1.15vw,17px);line-height:1.45;text-wrap:balance}
+.edu dt{font-weight:650}
+.edu dd{margin:0;color:var(--muted)}
 
-  <style>
-    body {
-      background-color: #fbf6ea;
-      color: #121212;
-      background-image: radial-gradient(#121212 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
+/* dawai pembatas */
+.dawai{height:120px;position:relative;touch-action:pan-y}
+.dawai canvas{width:100%;height:100%}
 
-    .btn-brutal {
-      border: 3px solid #121212;
-      box-shadow: 4px 4px 0px #121212;
-      transition: all 0.15s ease;
-    }
-    .btn-brutal:hover {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px #121212;
-    }
-    .btn-brutal:active {
-      transform: translate(4px, 4px);
-      box-shadow: 0px 0px 0px #121212;
-    }
+/* kutipan */
+.quote{padding:22svh 0 18svh}
+blockquote{font-size:clamp(31px,5vw,76px);font-weight:300;line-height:1.16;letter-spacing:-.03em;max-width:17.5em;transform-origin:0 50%}
+blockquote .w{will-change:opacity,filter}
 
-    .card-brutal {
-      border: 3px solid #121212;
-      background: #ffffff;
-      box-shadow: 6px 6px 0px #121212;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card-brutal:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 8px 8px 0px #121212;
-    }
+/* minat */
+.sec{padding:clamp(88px,15svh,150px) 0}
+.sec h2{margin-bottom:clamp(36px,7svh,72px)}
+.row{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.rows .row:last-child{border-bottom:1px solid var(--line)}
+.row .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center;min-height:clamp(100px,14svh,132px)}
+.row h3{font-size:clamp(30px,4.1vw,60px);font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.row p{color:var(--muted);max-width:40ch}
+.band{position:absolute;inset:0;background:var(--ink);color:var(--on-dark);overflow:hidden;transform:translateY(101%);visibility:hidden}
+.band>div{height:100%;transform:translateY(-101%)}
+.trk{height:100%;display:flex;width:max-content;will-change:transform}
+.trk ul{display:flex;align-items:center;gap:36px;padding-right:36px;font-size:clamp(26px,3.6vw,52px);font-weight:300;letter-spacing:-.03em;white-space:nowrap}
+.trk canvas{width:150px;height:64px;border-radius:32px;background:#1b262d}
 
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-marquee {
-      display: flex;
-      width: 200%;
-      animation: marquee 25s linear infinite;
-    }
-  </style>
+/* web mekanika */
+.mek{position:relative;background:var(--dark);color:var(--on-dark);min-height:max(640px,100svh);display:grid;align-items:center;overflow:hidden}
+#pend{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.mek .wrap{position:relative;pointer-events:none;padding:96px 0}
+.mek .wrap>*{pointer-events:auto;max-width:460px}
+.mek h2{margin-bottom:24px}
+.mek p{font-size:19px;line-height:1.5}
+.mek .note{font-size:16px;color:var(--muted-dark);margin-top:36px}
+.mek .act{margin-top:30px}
+.sisa{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:16px}
+.ctr{display:inline-flex;height:1.2em;line-height:1.2;overflow:hidden;font-size:34px;font-weight:300;margin:0 .12em}
+.ctr b{display:block;width:.64em;text-align:center;font-weight:inherit;transition:transform .5s var(--ease)}
+.ctr i{display:block;font-style:normal;height:1.2em}
+
+/* jadwal */
+.days{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 8px;margin-bottom:clamp(36px,6svh,60px)}
+.days button{font-size:clamp(33px,5.3vw,78px);font-weight:300;letter-spacing:-.035em;line-height:1.1;padding:.12em .2em .16em;filter:blur(.055em);opacity:.62;transition:filter .5s,opacity .5s}
+.days button[aria-selected=true],.days button:hover,.days button:focus-visible{filter:none;opacity:1}
+.frame{position:absolute;left:0;top:0;pointer-events:none;transition:transform .6s var(--ease),width .6s var(--ease),height .6s var(--ease)}
+.frame i{position:absolute;width:16px;height:16px;border:2px solid var(--ink)}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.kul{min-height:282px}
+.kul li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:25px 0;border-bottom:1px solid var(--line);position:relative}
+.kul li:first-child{border-top:1px solid var(--line)}
+.kul .t{white-space:nowrap}
+.kul .c{font-size:clamp(21px,2.1vw,30px);font-weight:450;letter-spacing:-.015em;line-height:1.2}
+.kul .r{color:var(--muted);text-align:right}
+.kul li::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--spec);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}
+.kul li:hover::after{transform:none;transform-origin:left}
+
+/* galeri melengkung */
+.gal{overflow:hidden;padding-bottom:40px}
+.gal .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:clamp(28px,5svh,52px)}
+.gal .head h2{margin:0}
+.arah{display:flex;gap:4px}
+.arc{--ch:clamp(250px,47svh,430px);position:relative;height:calc(var(--ch) + 190px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.arc.drag{cursor:grabbing}
+.shot{position:absolute;left:50%;top:6px;padding:0;text-align:center;cursor:inherit;will-change:transform;-webkit-touch-callout:none}
+.shot .f{display:block;height:var(--ch);position:relative;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease);pointer-events:none}
+.shot:hover img{transform:scale(1.03)}
+.shot .f::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,66,56,.5) 45%,rgba(245,217,10,.5) 48%,rgba(47,196,107,.5) 51%,rgba(53,102,255,.5) 54%,transparent 58%);mix-blend-mode:screen;transform:translateX(-75%)}
+.shot:hover .f::after,.shot:focus-visible .f::after{transform:translateX(75%);transition:transform 1s var(--ease)}
+.shot b{display:block;margin-top:14px;font-weight:500}
+dialog{border:0;padding:0;color:inherit}
+#lb{margin:auto;background:none;color:var(--on-dark);max-width:min(1100px,94vw);max-height:94svh;overflow:visible}
+#lb::backdrop{background:rgba(12,18,22,.92)}
+#lb img{width:auto;height:auto;max-width:100%;max-height:76svh;margin:auto}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px}
+.cap h3{font-size:19px;font-weight:600}
+.cap p{color:var(--muted-dark)}
+
+/* kontak */
+.kontak p{max-width:44ch;font-size:19px}
+.mail{display:block;font-size:min(calc((100vw - 2*var(--gut))/12.3),110px);font-weight:300;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;margin:clamp(36px,8svh,80px) 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center}
+.soc{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:550;position:relative}
+.soc span{white-space:pre}
+footer{padding:0 0 32px;color:var(--muted);font-size:15px}
+
+/* menu HP */
+#menu{width:100%;height:100%;max-width:none;max-height:none;background:none;overflow:hidden;color:var(--on-dark)}
+#menu::backdrop{background:none}
+#menu>i{position:absolute;inset:0;background:var(--c);transform:translateX(101%)}
+#menu .pane{position:absolute;inset:0;background:var(--dark);display:flex;flex-direction:column;padding:0 var(--gut) 32px;transform:translateX(101%)}
+#menu .bar{height:var(--nav);display:flex;align-items:center;justify-content:space-between;flex:none}
+#menu ul{margin:auto 0}
+#menu li{overflow:hidden}
+#menu li a{display:block;font-size:13vw;font-weight:300;letter-spacing:-.035em;line-height:1.28}
+#menu[open]>i,#menu[open] .pane{animation:masuk .7s var(--ease) both}
+#menu[open]>i:nth-child(2){animation-delay:.07s}
+#menu[open] .pane{animation-delay:.14s}
+#menu[open] li a{animation:naik .8s var(--ease) both;animation-delay:calc(.3s + var(--i)*.06s)}
+@keyframes masuk{from{transform:translateX(101%)}to{transform:none}}
+@keyframes naik{from{transform:translateY(110%) rotate(6deg)}to{transform:none}}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .open{display:block}
+  .mek{align-items:start}
+  .mek .wrap{padding:96px 0 min(120vw,600px)}
+  .kul li{grid-template-columns:150px minmax(0,1fr) auto}
+}
+@media (max-width:640px),(max-aspect-ratio:1/1){
+  .hero{--n:min((100vw - 2*var(--gut))/4.25,12svh);--d:clamp(150px,(100svh - 191px - var(--n)*2.8)/1.2,min(80vw,36svh));grid-template:auto max(var(--d)*1.2 + 10px,100svh - var(--nav) - 120px - var(--n)*2.85) auto auto/minmax(0,1fr);justify-items:center;padding:calc(var(--nav) + 4px) var(--g) 0}
+  .role,.potret,h1,.edu{grid-area:auto}
+  .role{order:1;padding:0;text-align:center}
+  .role .bl{display:none}
+  .potret{order:2}
+  h1{order:3;line-height:.93;text-align:center;margin-top:20px}
+  h1 .w{display:block;width:max-content;margin-inline:auto}
+  .edu{order:4;justify-self:stretch;padding:56px 0 0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .quote{padding:18svh 0 12svh}
+  .edu{font-size:16px}
+  .dawai{height:96px}
+  .row .wrap{display:block;padding-bottom:22px;min-height:0}
+  .row h3{height:84px;display:flex;align-items:center}
+  .band{inset:0 0 auto;height:84px}
+  .trk ul{gap:22px;padding-right:22px}
+  .trk canvas{width:112px;height:50px}
+  .days{justify-content:flex-start;gap:8px 10px}
+  .kul li{grid-template-columns:minmax(0,1fr);gap:3px;padding:18px 0}
+  .kul .r{text-align:left}
+  .kul{min-height:330px}
+  .arah .icb:first-child{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::after,*::before{transition:none!important;animation-duration:.01ms!important;animation-delay:0s!important}
+}
+</style>
 </head>
-<body class="min-h-screen font-sans selection:bg-nb-yellow selection:text-black">
+<body>
 
-  <!-- TOP MARQUEE BANNER -->
-  <div class="bg-nb-yellow border-b-4 border-black py-2.5 overflow-hidden font-display text-xs sm:text-sm tracking-wider uppercase">
-    <div class="animate-marquee whitespace-nowrap flex items-center gap-6">
-      <span>✦ ILHAM CAHYA PURNAMA</span>
-      <span>✦ PROGRAM STUDI FISIKA</span>
-      <span>✦ UNIVERSITAS PENDIDIKAN INDONESIA (UPI)</span>
-      <span>✦ FPMIPA BANDUNG</span>
-      <span>✦ ASTRONOMI & ASTROFISIKA</span>
-      <span>✦ KOMPUTASI & DATA SAINS</span>
-      <span>✦ WEB MEKANIKA LIVE ON AZURE</span>
-      <span>✦ ILHAM CAHYA PURNAMA</span>
-      <span>✦ PROGRAM STUDI FISIKA</span>
-      <span>✦ UNIVERSITAS PENDIDIKAN INDONESIA (UPI)</span>
-      <span>✦ FPMIPA BANDUNG</span>
-      <span>✦ ASTRONOMI & ASTROFISIKA</span>
-      <span>✦ KOMPUTASI & DATA SAINS</span>
-      <span>✦ WEB MEKANIKA LIVE ON AZURE</span>
+<div class="veil" id="veil" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">ilhamcp511</a>
+    <ul id="links">
+      <li class="glide" id="glide" aria-hidden="true"></li>
+      <li><a href="#minat">Minat</a></li>
+      <li><a href="#mekanika">Web Mekanika</a></li>
+      <li><a href="#jadwal">Jadwal</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button class="icb" id="pause" type="button" aria-label="Jeda gerak" title="Jeda gerak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></g></svg></button>
+    <button class="open" id="open" type="button">Menu</button>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="top">
+  <h1 id="nama">Ilham Cahya Purnama</h1>
+  <div class="potret" id="potret"><img class="on" src="image/web/potret.webp" alt="Foto Ilham Cahya Purnama" width="708" height="735" fetchpriority="high"><img src="image/web/potret-2.webp" alt="" width="876" height="909" decoding="async"></div>
+  <p class="role">Mahasiswa S1 Fisika, FPMIPA UPI Bandung.<br>Tertarik pada <br class="bl"><span class="sr">fisika, astronomi, komputasi dan data, instrumentasi, dan sains terapan.</span><span class="rot" id="rot" aria-hidden="true">fisika</span></p>
+  <dl class="edu">
+    <div><dt>Universitas Pendidikan Indonesia</dt><dd>S1 Fisika, sejak 2025</dd></div>
+    <div><dt>SMA Negeri 1 Sariwangi</dt><dd>Kabupaten Tasikmalaya, lulus 2024</dd></div>
+  </dl>
+</div>
+
+<section class="quote">
+  <div class="wrap"><blockquote id="kutip">"Belajar bukan hanya memahami apa yang sudah diketahui, tetapi juga berani mencari tahu apa yang belum diketahui."</blockquote></div>
+</section>
+
+<div class="wrap dawai" aria-hidden="true"><canvas></canvas></div>
+
+<section class="sec" id="minat">
+  <div class="wrap"><h2 class="float">Minat riset</h2></div>
+  <div class="rows" id="rows">
+    <div class="row" data-t="Mekanika klasik|Gelombang|Elektromagnetisme|Fisika modern|Kuantum"><div class="wrap"><h3>Fisika</h3><p>Mekanika klasik, gelombang, dan elektromagnetisme, sampai fisika modern dan kuantum.</p></div></div>
+    <div class="row" data-t="Teleskop|Kuliah lapangan|Orbit planet|Astrofisika"><div class="wrap"><h3>Astronomi</h3><p>Pengamatan benda langit lewat teleskop di kuliah lapangan, mekanika orbit planet, dan astrofisika.</p></div></div>
+    <div class="row" data-t="Pemodelan|Simulasi numerik|Analisis data|Web sains"><div class="wrap"><h3>Komputasi &amp; data</h3><p>Pemodelan dan simulasi numerik, analisis data, serta pengembangan web sains interaktif.</p></div></div>
+    <div class="row" data-t="Elektronika analog|Kalibrasi sensor|Osiloskop|Eksperimen"><div class="wrap"><h3>Instrumentasi</h3><p>Rangkaian elektronika analog, kalibrasi sensor, pembacaan sinyal di osiloskop, dan eksperimen di laboratorium.</p></div></div>
+    <div class="row" data-t="Teori|Alat|Aplikasi"><div class="wrap"><h3>Sains terapan &amp; teknologi</h3><p>Memakai teori fisika untuk membuat alat dan aplikasi yang bisa dipakai banyak orang.</p></div></div>
+  </div>
+</section>
+
+<section class="mek" id="mekanika">
+  <canvas id="pend" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="float">Web Mekanika</h2>
+    <p>Aplikasi web untuk mencoba simulasi mekanika dan dinamika gerak langsung di browser.</p>
+    <div class="act"><a class="btn solid" data-magnet href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener">Buka Web Mekanika <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a></div>
+    <p class="note">19 pendulum di sini beda panjang dan dilepas bersamaan. Ayunannya serempak lagi setiap 60 detik.</p>
+    <div class="sisa"><span aria-hidden="true">Serempak lagi dalam <span class="ctr" id="ctr"></span> detik</span><button class="txt" id="lepas" type="button">Lepas ulang</button></div>
+  </div>
+</section>
+
+<section class="sec" id="jadwal">
+  <div class="wrap">
+    <h2 class="float">Jadwal kuliah</h2>
+    <div class="days" id="days" role="tablist" aria-label="Hari kuliah"></div>
+    <ul class="kul" id="kul" role="tabpanel" tabindex="0"></ul>
+  </div>
+</section>
+
+<section class="sec gal" id="galeri">
+  <div class="wrap head">
+    <h2 class="float">Galeri</h2>
+    <div class="arah">
+      <button class="icb" type="button" id="prev" aria-label="Foto sebelumnya"><svg class="ic" style="transform:scaleX(-1)" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></button>
+      <button class="icb" type="button" id="next" aria-label="Foto berikutnya"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></button>
     </div>
   </div>
+  <div class="arc" id="arc"></div>
+</section>
 
-  <!-- STICKY NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#fbf6ea] border-b-4 border-black px-4 sm:px-8 py-3.5 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <a href="#home" class="font-display text-xl sm:text-2xl text-black flex items-center gap-2">
-        <span class="w-4 h-4 bg-nb-orange border-2 border-black inline-block shadow-[2px_2px_0px_#121212]"></span>
-        ilhamcp511
-      </a>
-      
-      <nav class="hidden lg:flex items-center gap-6 font-bold text-xs uppercase tracking-wide">
-        <a href="#home" class="hover:underline decoration-2">Beranda</a>
-        <a href="#about" class="hover:underline decoration-2">Tentang</a>
-        <a href="#education" class="hover:underline decoration-2">Pendidikan</a>
-        <a href="#research" class="hover:underline decoration-2">Penelitian</a>
-        <a href="#projects" class="hover:underline decoration-2">Proyek</a>
-        <a href="#publications" class="hover:underline decoration-2">Publikasi</a>
-        <a href="#gallery" class="hover:underline decoration-2">Galeri</a>
-        <a href="#schedule" class="hover:underline decoration-2">Jadwal</a>
-        <a href="#contact" class="hover:underline decoration-2">Kontak</a>
-      </nav>
+<div class="wrap dawai" aria-hidden="true"><canvas></canvas></div>
 
-      <a href="#contact" class="btn-brutal px-4 py-2 bg-nb-yellow border-2 border-black font-display text-xs shadow-[3px_3px_0px_#121212]">
-        HUBUNGI SAYA
-      </a>
+<section class="sec kontak" id="kontak">
+  <div class="wrap">
+    <h2 class="float">Hubungi saya</h2>
+    <p>Saya terbuka untuk riset fisika, pemodelan komputasi, astronomi, instrumentasi, atau proyek web sains.</p>
+    <a class="mail" id="mail" href="mailto:ilhamphy5@student.upi.edu">ilhamphy5@student.upi.edu</a>
+    <div class="links">
+      <button class="txt" id="salin" type="button">Salin alamat email</button>
+      <a class="soc" href="https://instagram.com/iamm00nlight_" target="_blank" rel="noopener" aria-label="Instagram iamm00nlight_"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><g> <path d="M127.999746,23.06353 C162.177385,23.06353 166.225393,23.1936027 179.722476,23.8094161 C192.20235,24.3789926 198.979853,26.4642218 203.490736,28.2166477 C209.464938,30.5386501 213.729395,33.3128586 218.208268,37.7917319 C222.687141,42.2706052 225.46135,46.5350617 227.782844,52.5092638 C229.535778,57.0201472 231.621007,63.7976504 232.190584,76.277016 C232.806397,89.7746075 232.93647,93.8226147 232.93647,128.000254 C232.93647,162.177893 232.806397,166.225901 232.190584,179.722984 C231.621007,192.202858 229.535778,198.980361 227.782844,203.491244 C225.46135,209.465446 222.687141,213.729903 218.208268,218.208776 C213.729395,222.687649 209.464938,225.461858 203.490736,227.783352 C198.979853,229.536286 192.20235,231.621516 179.722476,232.191092 C166.227425,232.806905 162.179418,232.936978 127.999746,232.936978 C93.8200742,232.936978 89.772067,232.806905 76.277016,232.191092 C63.7971424,231.621516 57.0196391,229.536286 52.5092638,227.783352 C46.5345536,225.461858 42.2700971,222.687649 37.7912238,218.208776 C33.3123505,213.729903 30.538142,209.465446 28.2166477,203.491244 C26.4637138,198.980361 24.3784845,192.202858 23.808908,179.723492 C23.1930946,166.225901 23.0630219,162.177893 23.0630219,128.000254 C23.0630219,93.8226147 23.1930946,89.7746075 23.808908,76.2775241 C24.3784845,63.7976504 26.4637138,57.0201472 28.2166477,52.5092638 C30.538142,46.5350617 33.3123505,42.2706052 37.7912238,37.7917319 C42.2700971,33.3128586 46.5345536,30.5386501 52.5092638,28.2166477 C57.0196391,26.4642218 63.7971424,24.3789926 76.2765079,23.8094161 C89.7740994,23.1936027 93.8221066,23.06353 127.999746,23.06353 M127.999746,0 C93.2367791,0 88.8783247,0.147348072 75.2257637,0.770274749 C61.601148,1.39218523 52.2968794,3.55566141 44.1546281,6.72008828 C35.7374966,9.99121548 28.5992446,14.3679613 21.4833489,21.483857 C14.3674532,28.5997527 9.99070739,35.7380046 6.71958019,44.1551362 C3.55515331,52.2973875 1.39167714,61.6016561 0.769766653,75.2262718 C0.146839975,88.8783247 0,93.2372872 0,128.000254 C0,162.763221 0.146839975,167.122183 0.769766653,180.774236 C1.39167714,194.398852 3.55515331,203.703121 6.71958019,211.845372 C9.99070739,220.261995 14.3674532,227.400755 21.4833489,234.516651 C28.5992446,241.632547 35.7374966,246.009293 44.1546281,249.28042 C52.2968794,252.444847 61.601148,254.608323 75.2257637,255.230233 C88.8783247,255.85316 93.2367791,256 127.999746,256 C162.762713,256 167.121675,255.85316 180.773728,255.230233 C194.398344,254.608323 203.702613,252.444847 211.844864,249.28042 C220.261995,246.009293 227.400247,241.632547 234.516143,234.516651 C241.632039,227.400755 246.008785,220.262503 249.279912,211.845372 C252.444339,203.703121 254.607815,194.398852 255.229725,180.774236 C255.852652,167.122183 256,162.763221 256,128.000254 C256,93.2372872 255.852652,88.8783247 255.229725,75.2262718 C254.607815,61.6016561 252.444339,52.2973875 249.279912,44.1551362 C246.008785,35.7380046 241.632039,28.5997527 234.516143,21.483857 C227.400247,14.3679613 220.261995,9.99121548 211.844864,6.72008828 C203.702613,3.55566141 194.398344,1.39218523 180.773728,0.770274749 C167.121675,0.147348072 162.762713,0 127.999746,0 Z M127.999746,62.2703115 C91.698262,62.2703115 62.2698034,91.69877 62.2698034,128.000254 C62.2698034,164.301738 91.698262,193.730197 127.999746,193.730197 C164.30123,193.730197 193.729689,164.301738 193.729689,128.000254 C193.729689,91.69877 164.30123,62.2703115 127.999746,62.2703115 Z M127.999746,170.667175 C104.435741,170.667175 85.3328252,151.564259 85.3328252,128.000254 C85.3328252,104.436249 104.435741,85.3333333 127.999746,85.3333333 C151.563751,85.3333333 170.666667,104.436249 170.666667,128.000254 C170.666667,151.564259 151.563751,170.667175 127.999746,170.667175 Z M211.686338,59.6734287 C211.686338,68.1566129 204.809755,75.0337031 196.326571,75.0337031 C187.843387,75.0337031 180.966297,68.1566129 180.966297,59.6734287 C180.966297,51.1902445 187.843387,44.3136624 196.326571,44.3136624 C204.809755,44.3136624 211.686338,51.1902445 211.686338,59.6734287 Z" fill="currentColor"></path> </g></svg><span>@iamm00nlight_</span></a>
+      <a class="soc" href="https://github.com/ilhamcahyap" target="_blank" rel="noopener" aria-label="GitHub ilhamcahyap"><svg class="ic" viewBox="0 0 256 250" aria-hidden="true"><g> <path d="M128.00106,0 C57.3172926,0 0,57.3066942 0,128.00106 C0,184.555281 36.6761997,232.535542 87.534937,249.460899 C93.9320223,250.645779 96.280588,246.684165 96.280588,243.303333 C96.280588,240.251045 96.1618878,230.167899 96.106777,219.472176 C60.4967585,227.215235 52.9826207,204.369712 52.9826207,204.369712 C47.1599584,189.574598 38.770408,185.640538 38.770408,185.640538 C27.1568785,177.696113 39.6458206,177.859325 39.6458206,177.859325 C52.4993419,178.762293 59.267365,191.04987 59.267365,191.04987 C70.6837675,210.618423 89.2115753,204.961093 96.5158685,201.690482 C97.6647155,193.417512 100.981959,187.77078 104.642583,184.574357 C76.211799,181.33766 46.324819,170.362144 46.324819,121.315702 C46.324819,107.340889 51.3250588,95.9223682 59.5132437,86.9583937 C58.1842268,83.7344152 53.8029229,70.715562 60.7532354,53.0843636 C60.7532354,53.0843636 71.5019501,49.6441813 95.9626412,66.2049595 C106.172967,63.368876 117.123047,61.9465949 128.00106,61.8978432 C138.879073,61.9465949 149.837632,63.368876 160.067033,66.2049595 C184.49805,49.6441813 195.231926,53.0843636 195.231926,53.0843636 C202.199197,70.715562 197.815773,83.7344152 196.486756,86.9583937 C204.694018,95.9223682 209.660343,107.340889 209.660343,121.315702 C209.660343,170.478725 179.716133,181.303747 151.213281,184.472614 C155.80443,188.444828 159.895342,196.234518 159.895342,208.176593 C159.895342,225.303317 159.746968,239.087361 159.746968,243.303333 C159.746968,246.709601 162.05102,250.70089 168.53925,249.443941 C219.370432,232.499507 256,184.536204 256,128.00106 C256,57.3066942 198.691187,0 128.00106,0 Z M47.9405593,182.340212 C47.6586465,182.976105 46.6581745,183.166873 45.7467277,182.730227 C44.8183235,182.312656 44.2968914,181.445722 44.5978808,180.80771 C44.8734344,180.152739 45.876026,179.97045 46.8023103,180.409216 C47.7328342,180.826786 48.2627451,181.702199 47.9405593,182.340212 Z M54.2367892,187.958254 C53.6263318,188.524199 52.4329723,188.261363 51.6232682,187.366874 C50.7860088,186.474504 50.6291553,185.281144 51.2480912,184.70672 C51.8776254,184.140775 53.0349512,184.405731 53.8743302,185.298101 C54.7115892,186.201069 54.8748019,187.38595 54.2367892,187.958254 Z M58.5562413,195.146347 C57.7719732,195.691096 56.4895886,195.180261 55.6968417,194.042013 C54.9125733,192.903764 54.9125733,191.538713 55.713799,190.991845 C56.5086651,190.444977 57.7719732,190.936735 58.5753181,192.066505 C59.3574669,193.22383 59.3574669,194.58888 58.5562413,195.146347 Z M65.8613592,203.471174 C65.1597571,204.244846 63.6654083,204.03712 62.5716717,202.981538 C61.4524999,201.94927 61.1409122,200.484596 61.8446341,199.710926 C62.5547146,198.935137 64.0575422,199.15346 65.1597571,200.200564 C66.2704506,201.230712 66.6095936,202.705984 65.8613592,203.471174 Z M75.3025151,206.281542 C74.9930474,207.284134 73.553809,207.739857 72.1039724,207.313809 C70.6562556,206.875043 69.7087748,205.700761 70.0012857,204.687571 C70.302275,203.678621 71.7478721,203.20382 73.2083069,203.659543 C74.6539041,204.09619 75.6035048,205.261994 75.3025151,206.281542 Z M86.046947,207.473627 C86.0829806,208.529209 84.8535871,209.404622 83.3316829,209.4237 C81.8013,209.457614 80.563428,208.603398 80.5464708,207.564772 C80.5464708,206.498591 81.7483088,205.631657 83.2786917,205.606221 C84.8005962,205.576546 86.046947,206.424403 86.046947,207.473627 Z M96.6021471,207.069023 C96.7844366,208.099171 95.7267341,209.156872 94.215428,209.438785 C92.7295577,209.710099 91.3539086,209.074206 91.1652603,208.052538 C90.9808515,206.996955 92.0576306,205.939253 93.5413813,205.66582 C95.054807,205.402984 96.4092596,206.021919 96.6021471,207.069023 Z" fill="currentColor"></path> </g></svg><span>github.com/ilhamcahyap</span></a>
     </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
-
-    <!-- ================= 1. HERO SECTION ================= -->
-    <section id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
-      
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-nb-green border-2 border-black shadow-[3px_3px_0px_#121212] font-display text-xs uppercase">
-          <span class="w-2.5 h-2.5 rounded-full bg-black animate-ping"></span>
-          PROFIL AKADEMIK MAHASISWA
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl leading-[0.95] text-black tracking-tight">
-          ILHAM CAHYA<br>
-          <span class="bg-nb-yellow px-2 border-2 border-black shadow-[5px_5px_0px_#121212] inline-block my-1">PURNAMA</span>
-        </h1>
-
-        <p class="text-zinc-800 text-base sm:text-lg font-medium leading-relaxed max-w-xl">
-          Mahasiswa Fisika dan pembelajar yang memiliki ketertarikan pada ilmu pengetahuan, penelitian, teknologi, serta pengembangan solusi berbasis sains.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#about" class="btn-brutal px-6 py-3.5 bg-nb-yellow border-3 border-black font-display text-sm shadow-brutal text-black">
-            TENTANG SAYA
-          </a>
-          <a href="#research" class="btn-brutal px-6 py-3.5 bg-white border-3 border-black font-display text-sm shadow-brutal text-black">
-            LIHAT PENELITIAN
-          </a>
-          <a href="#projects" class="btn-brutal px-6 py-3.5 bg-nb-orange text-white border-3 border-black font-display text-sm shadow-brutal flex items-center gap-2">
-            WEB MEKANIKA (AZURE) <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
-        </div>
-
-        <!-- Meta Info Pills -->
-        <div class="grid grid-cols-3 gap-3 pt-4 border-t-3 border-black text-xs font-bold">
-          <div>
-            <div class="text-zinc-500 uppercase text-[10px]">BIDANG</div>
-            <div class="font-display">FISIKA</div>
-          </div>
-          <div>
-            <div class="text-zinc-500 uppercase text-[10px]">INSTITUSI</div>
-            <div class="font-display">UPI BANDUNG</div>
-          </div>
-          <div>
-            <div class="text-zinc-500 uppercase text-[10px]">LOKASI</div>
-            <div class="font-display">BANDUNG, ID</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero Visual Photo Frame -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="relative w-full max-w-sm">
-          <div class="absolute -top-4 -left-4 w-full h-full bg-nb-purple border-3 border-black shadow-brutal-xl"></div>
-          
-          <div class="relative bg-white border-4 border-black p-4 shadow-brutal-lg rotate-1">
-            <div class="overflow-hidden border-2 border-black bg-zinc-900 aspect-[4/5] relative">
-              <img src="image/profil.jpg" alt="Foto Profil Ilham Cahya Purnama" 
-                   class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-300">
-              <span class="absolute bottom-3 left-3 bg-nb-yellow border-2 border-black px-2.5 py-0.5 text-[11px] font-display">
-                ILHAM C. PURNAMA
-              </span>
-            </div>
-            <div class="mt-3 flex items-center justify-between font-display text-xs">
-              <span>FISIKA FPMIPA UPI</span>
-              <span class="bg-nb-green px-2 py-0.5 border border-black">2025/2026</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ================= 2. TENTANG SAYA ================= -->
-    <section id="about" class="card-brutal p-6 sm:p-10 bg-nb-card relative overflow-hidden">
-      <div class="max-w-3xl">
-        <span class="bg-nb-blue text-white px-3 py-1 font-display text-xs border-2 border-black shadow-[2px_2px_0px_#121212]">
-          TENTANG SAYA
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl text-black mt-3 mb-4">
-          TENTANG SAYA.
-        </h2>
-        
-        <p class="text-zinc-800 text-sm sm:text-base leading-relaxed">
-          Saya adalah mahasiswa yang memiliki ketertarikan pada proses belajar, penelitian, dan penerapan ilmu pengetahuan untuk memahami berbagai permasalahan di sekitar.
-        </p>
-
-        <p class="text-zinc-800 text-sm sm:text-base leading-relaxed mt-4">
-          Website ini menjadi ruang untuk mendokumentasikan perjalanan akademik, pengalaman, proyek, publikasi, kegiatan, serta gagasan yang sedang dikembangkan.
-        </p>
-
-        <!-- Signature Quote -->
-        <div class="my-6 p-6 bg-nb-yellow border-3 border-black shadow-brutal">
-          <p class="font-display text-lg sm:text-2xl text-black leading-snug">
-            “Belajar bukan hanya memahami apa yang sudah diketahui, tetapi juga berani mencari tahu apa yang belum diketahui.”
-          </p>
-          <span class="block mt-2 font-bold text-xs uppercase tracking-wider text-zinc-800">
-            — Ilham Cahya Purnama
-          </span>
-        </div>
-
-        <p class="text-zinc-800 text-sm sm:text-base leading-relaxed">
-          Fokus saya terus berkembang melalui perkuliahan, eksperimen, kegiatan penelitian, kolaborasi, dan berbagai proyek berbasis sains serta teknologi.
-        </p>
-      </div>
-    </section>
-
-    <!-- ================= 3. PENDIDIKAN & PENGALAMAN ================= -->
-    <section id="education" class="space-y-6">
-      <div>
-        <span class="bg-nb-purple px-3 py-1 font-display text-xs border-2 border-black shadow-[2px_2px_0px_#121212]">
-          PERJALANAN AKADEMIK
-        </span>
-        <h2 class="font-display text-3xl sm:text-5xl mt-2">PENDIDIKAN & PENGALAMAN</h2>
-        <p class="text-zinc-700 font-medium text-xs sm:text-sm mt-1 max-w-xl">
-          Beberapa tahapan pendidikan dan pengalaman yang membentuk perjalanan akademik.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        <!-- UPI -->
-        <div class="card-brutal p-6 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="bg-nb-green px-2.5 py-0.5 border-2 border-black font-display text-xs">2025 - SEKARANG</span>
-              <span class="font-mono text-xs text-zinc-500 font-bold">PERGURUAN TINGGI</span>
-            </div>
-            <h3 class="font-display text-2xl mb-1">PROGRAM STUDI FISIKA</h3>
-            <div class="text-nb-orange font-bold text-xs sm:text-sm mb-3">Universitas Pendidikan Indonesia (UPI Bandung)</div>
-            <p class="text-zinc-700 text-xs sm:text-sm leading-relaxed">
-              Mempelajari fisika dasar, matematika, eksperimen, pemrograman, analisis data, dan bidang-bidang fisika terapan.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-black font-display text-xs text-zinc-600">
-            FPMIPA UPI • BANDUNG
-          </div>
-        </div>
-
-        <!-- SMAN 1 Sariwangi -->
-        <div class="card-brutal p-6 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="bg-nb-yellow px-2.5 py-0.5 border-2 border-black font-display text-xs">LULUS 2024</span>
-              <span class="font-mono text-xs text-zinc-500 font-bold">MENENGAH ATAS</span>
-            </div>
-            <h3 class="font-display text-2xl mb-1">PENDIDIKAN SEBELUMNYA</h3>
-            <div class="text-nb-orange font-bold text-xs sm:text-sm mb-3">SMA Negeri 1 Sariwangi, Kab. Tasikmalaya, Jawa Barat</div>
-            <p class="text-zinc-700 text-xs sm:text-sm leading-relaxed">
-              Tahap pendidikan yang menjadi fondasi untuk melanjutkan studi dan mengembangkan minat pada bidang sains dan matematika.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-black font-display text-xs text-zinc-600">
-            TASIKMALAYA • JAWA BARAT
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= 4. MINAT PENELITIAN ================= -->
-    <section id="research" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="bg-nb-yellow px-3 py-1 font-display text-xs border-2 border-black shadow-[2px_2px_0px_#121212]">
-            EKSPLORASI
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl mt-2">MINAT PENELITIAN</h2>
-        </div>
-        <p class="text-zinc-700 font-medium text-xs sm:text-sm max-w-md">
-          Beberapa bidang yang sedang dipelajari dan dikembangkan sebagai bagian dari perjalanan akademik.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- 01 Fisika -->
-        <div class="card-brutal p-6 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display text-3xl text-nb-orange">01 / PHYSICS</span>
-              <span class="p-2 bg-nb-yellow border-2 border-black shadow-[2px_2px_0px_#121212]">◈</span>
-            </div>
-            <h3 class="font-display text-2xl mb-2">FISIKA</h3>
-            <p class="text-zinc-700 text-xs sm:text-sm leading-relaxed">
-              Eksplorasi konsep fisika, eksperimen, pemodelan, dan penerapannya dalam permasalahan nyata.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-black font-display text-xs text-zinc-500">
-            KONSEP & EKSPERIMEN
-          </div>
-        </div>
-
-        <!-- 02 Astronomi -->
-        <div class="card-brutal p-6 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display text-3xl text-nb-blue">02 / ASTRONOMY</span>
-              <span class="p-2 bg-nb-blue text-white border-2 border-black shadow-[2px_2px_0px_#121212]">◇</span>
-            </div>
-            <h3 class="font-display text-2xl mb-2">ASTRONOMI</h3>
-            <p class="text-zinc-700 text-xs sm:text-sm leading-relaxed">
-              Ketertarikan terhadap langit, benda langit, dan fenomena alam semesta melalui pengamatan dan penelitian.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-black font-display text-xs text-zinc-500">
-            BENDA LANGIT & ALAM SEMESTA
-          </div>
-        </div>
-
-        <!-- 03 Komputasi & Data -->
-        <div class="card-brutal p-6 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display text-3xl text-nb-green">03 / COMPUTATION</span>
-              <span class="p-2 bg-nb-green border-2 border-black shadow-[2px_2px_0px_#121212]">⌘</span>
-            </div>
-            <h3 class="font-display text-2xl mb-2">KOMPUTASI & DATA</h3>
-            <p class="text-zinc-700 text-xs sm:text-sm leading-relaxed">
-              Pemanfaatan pemrograman, analisis data, dan model komputasi untuk mendukung penelitian.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-black font-display text-xs text-zinc-500">
-            PEMROGRAMAN & DATA SAINS
-          </div>
-        </div>
-
-        <!-- 04 Instrumentasi -->
-        <div class="card-brutal p-6 bg-white flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display text-3xl text-nb-purple">04 / INSTRUMENTATION</span>
-              <span class="p-2 bg-nb-purple border-2 border-black shadow-[2px_2px_0px_#121212]">△</span>
-            </div>
-            <h3 class="font-display text-2xl mb-2">INSTRUMENTASI</h3>
-            <p class="text-zinc-700 text-xs sm:text-sm leading-relaxed">
-              Pengembangan sistem pengukuran dan teknologi untuk memperoleh data eksperimen secara lebih efektif.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-black font-display text-xs text-zinc-500">
-            SISTEM PENGUKURAN LAB
-          </div>
-        </div>
-
-        <!-- 05 Sains Terapan (Col span 2) -->
-        <div class="card-brutal p-6 bg-nb-yellow md:col-span-2 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display text-3xl text-black">05 / APPLIED SCIENCE</span>
-              <span class="p-2 bg-white border-2 border-black shadow-[2px_2px_0px_#121212]">✦</span>
-            </div>
-            <h3 class="font-display text-2xl mb-2">SAINS TERAPAN & TEKNOLOGI</h3>
-            <p class="text-zinc-900 text-xs sm:text-base leading-relaxed font-medium">
-              Menghubungkan konsep sains dengan teknologi untuk menghasilkan solusi yang dapat diterapkan pada kebutuhan masyarakat dan lingkungan.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-black font-display text-xs text-zinc-800">
-            SOLUSI NYATA MASYARAKAT
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= 5. PROYEK UNGGULAN ================= -->
-    <section id="projects" class="card-brutal p-6 sm:p-10 bg-nb-ink text-white relative">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="bg-nb-yellow text-black px-3 py-1 font-display text-xs border-2 border-white shadow-[2px_2px_0px_#fff]">
-            PROYEK UNGGULAN
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl text-white">
-            PROYEK PILIHAN
-          </h2>
-          <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
-            Satu karya yang dapat dibuka langsung untuk melihat web mekanika.
-          </p>
-
-          <div class="p-4 bg-zinc-900 border-2 border-zinc-700 space-y-2">
-            <span class="bg-nb-yellow text-black font-display text-[10px] px-2 py-0.5">PROYEK WEB</span>
-            <h3 class="font-display text-2xl text-white">Web Mekanika</h3>
-            <p class="text-zinc-400 text-xs sm:text-sm">
-              Website bertema mekanika yang dapat diakses melalui tautan proyek.
-            </p>
-            <div class="flex gap-4 pt-2 text-xs font-mono text-zinc-400 border-t border-zinc-800">
-              <span>Kategori: Website</span>
-              <span>Tema: Mekanika</span>
-            </div>
-          </div>
-
-          <div class="pt-2">
-            <a href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener noreferrer"
-               class="btn-brutal inline-flex items-center gap-2 px-6 py-3.5 bg-nb-yellow text-black font-display text-sm border-3 border-white shadow-[5px_5px_0px_#fff]">
-              BUKA WEB MEKANIKA <i data-lucide="external-link" class="w-4 h-4"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-zinc-800 border-3 border-white p-6 shadow-[8px_8px_0px_#ffde59]">
-          <div class="font-display text-sm text-nb-yellow mb-2">DEPLOYMENT INFO</div>
-          <div class="text-xs font-mono space-y-2 text-zinc-300">
-            <div>HOST: <span class="text-white">azurewebsites.net</span></div>
-            <div>STATUS: <span class="text-nb-green font-bold">200 OK (ONLINE)</span></div>
-            <div>REGION: <span class="text-white">Indonesia Central</span></div>
-            <div>GITHUB: <span class="text-white">ilhamcahyap</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 6. PUBLIKASI & KARYA TERBARU ================= -->
-    <section id="publications" class="space-y-6">
-      <div>
-        <span class="bg-nb-orange text-white px-3 py-1 font-display text-xs border-2 border-black shadow-[2px_2px_0px_#121212]">
-          KARYA ILMIAH
-        </span>
-        <h2 class="font-display text-3xl sm:text-5xl mt-2">PUBLIKASI & PROYEK TERBARU</h2>
-        <p class="text-zinc-700 font-medium text-xs sm:text-sm mt-1 max-w-xl">
-          Daftar publikasi, laporan, proyek, atau karya akademik yang dapat ditambahkan secara berkala.
-        </p>
-      </div>
-
-      <div class="card-brutal p-6 bg-white">
-        <div class="flex items-center justify-between py-4 border-b-2 border-black">
-          <div class="flex items-center gap-4">
-            <span class="font-display text-2xl text-zinc-400">00</span>
-            <div>
-              <h4 class="font-display text-lg">Publikasi Mendatang</h4>
-              <p class="text-zinc-500 text-xs">Sedang dalam proses penyusunan dan penelitian eksperimen.</p>
-            </div>
-          </div>
-          <span class="font-display text-sm bg-nb-yellow px-3 py-1 border-2 border-black">2026</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 7. GALERI KEGIATAN LENGKAP (6 FOTO ASLI) ================= -->
-    <section id="gallery" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="bg-nb-green px-3 py-1 font-display text-xs border-2 border-black shadow-[2px_2px_0px_#121212]">
-            DOKUMENTASI
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl mt-2">GALERI KEGIATAN LENGKAP</h2>
-        </div>
-        <p class="text-zinc-700 font-medium text-xs sm:text-sm max-w-md">
-          Dokumentasi kegiatan akademik, eksperimen, seminar, proyek, dan aktivitas lainnya.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Foto 1 -->
-        <div class="card-brutal p-3 bg-white flex flex-col justify-between">
-          <div class="border-2 border-black overflow-hidden aspect-[4/3] bg-zinc-100">
-            <img src="image/kegiatan-1.jpg" alt="Kegiatan Praktikum" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="mt-3 p-1">
-            <span class="bg-nb-yellow px-2 py-0.5 text-[10px] font-display border border-black">PRAKTIKUM</span>
-            <h4 class="font-display text-base mt-1">Eksperimen Laboratorium</h4>
-            <p class="text-zinc-600 text-xs">Dokumentasi kegiatan eksperimen praktikum fisika.</p>
-          </div>
-        </div>
-
-        <!-- Foto 2 -->
-        <div class="card-brutal p-3 bg-white flex flex-col justify-between">
-          <div class="border-2 border-black overflow-hidden aspect-[4/3] bg-zinc-100">
-            <img src="image/kegiatan-2.jpg" alt="Kuliah Olahraga dan Kebugaran" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="mt-3 p-1">
-            <span class="bg-nb-orange text-white px-2 py-0.5 text-[10px] font-display border border-black">OLAHRAGA</span>
-            <h4 class="font-display text-base mt-1">Olahraga dan Kebugaran</h4>
-            <p class="text-zinc-600 text-xs">Dokumentasi kuliah olahraga dan kebugaran.</p>
-          </div>
-        </div>
-
-        <!-- Foto 3 -->
-        <div class="card-brutal p-3 bg-white flex flex-col justify-between">
-          <div class="border-2 border-black overflow-hidden aspect-[4/3] bg-zinc-100">
-            <img src="image/kegiatan-3.jpg" alt="Kuliah Lapangan" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="mt-3 p-1">
-            <span class="bg-nb-blue text-white px-2 py-0.5 text-[10px] font-display border border-black">KULIAH LAPANGAN</span>
-            <h4 class="font-display text-base mt-1">Kuliah Lapangan</h4>
-            <p class="text-zinc-600 text-xs">Dokumentasi kuliah lapangan KDBA di Imah noong dalam mengamati benda langit.</p>
-          </div>
-        </div>
-
-        <!-- Foto 4 -->
-        <div class="card-brutal p-3 bg-white flex flex-col justify-between">
-          <div class="border-2 border-black overflow-hidden aspect-[4/3] bg-zinc-100">
-            <img src="image/kegiatan-4.jpg" alt="Kepanitiaan" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="mt-3 p-1">
-            <span class="bg-nb-purple px-2 py-0.5 text-[10px] font-display border border-black">KEPANITIAAN</span>
-            <h4 class="font-display text-base mt-1">Kepanitiaan</h4>
-            <p class="text-zinc-600 text-xs">Kegiatan panitiaan acara PASOSORE.</p>
-          </div>
-        </div>
-
-        <!-- Foto 5 -->
-        <div class="card-brutal p-3 bg-white flex flex-col justify-between">
-          <div class="border-2 border-black overflow-hidden aspect-[4/3] bg-zinc-100">
-            <img src="image/kegiatan-5.jpg" alt="Perayaan" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="mt-3 p-1">
-            <span class="bg-nb-green px-2 py-0.5 text-[10px] font-display border border-black">PERAYAAN</span>
-            <h4 class="font-display text-base mt-1">Perayaan</h4>
-            <p class="text-zinc-600 text-xs">Ikut merayakan pengukuhan Guru Besar.</p>
-          </div>
-        </div>
-
-        <!-- Foto 6 -->
-        <div class="card-brutal p-3 bg-white flex flex-col justify-between">
-          <div class="border-2 border-black overflow-hidden aspect-[4/3] bg-zinc-100">
-            <img src="image/kegiatan-6.jpg" alt="Kegiatan Akademik" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="mt-3 p-1">
-            <span class="bg-nb-yellow px-2 py-0.5 text-[10px] font-display border border-black">AKADEMIK</span>
-            <h4 class="font-display text-base mt-1">Kegiatan Akademik</h4>
-            <p class="text-zinc-600 text-xs">Aktivitas dan kolaborasi akademik.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= 8. JADWAL KULIAH LENGKAP (10 MATA KULIAH) ================= -->
-    <section id="schedule" class="card-brutal p-6 sm:p-8 bg-white">
-      <div class="pb-4 mb-4 border-b-3 border-black">
-        <span class="bg-nb-yellow px-3 py-1 font-display text-xs border-2 border-black shadow-[2px_2px_0px_#121212]">
-          AGENDA
-        </span>
-        <h2 class="font-display text-2xl sm:text-4xl mt-2">JADWAL KULIAH AKTIF</h2>
-        <p class="text-zinc-600 text-xs sm:text-sm mt-1">
-          Contoh jadwal kuliah yang dapat diperbarui sesuai kebutuhan semester berjalan di FPMIPA UPI.
-        </p>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm border-3 border-black font-medium">
-          <thead class="bg-nb-yellow font-display text-xs uppercase border-b-3 border-black">
-            <tr>
-              <th class="p-3 border-r-2 border-black text-center">No.</th>
-              <th class="p-3 border-r-2 border-black">Hari</th>
-              <th class="p-3 border-r-2 border-black">Waktu</th>
-              <th class="p-3 border-r-2 border-black">Kuliah</th>
-              <th class="p-3 border-r-2 border-black">Tempat</th>
-              <th class="p-3 text-center">Status</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y-2 divide-black">
-            
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">01</td>
-              <td class="p-3 font-bold border-r-2 border-black">Senin</td>
-              <td class="p-3 border-r-2 border-black font-mono">07:00 - 08:40</td>
-              <td class="p-3 font-bold border-r-2 border-black">Fisika Modern</td>
-              <td class="p-3 border-r-2 border-black">JICA lt3.305</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">02</td>
-              <td class="p-3 font-bold border-r-2 border-black">Senin</td>
-              <td class="p-3 border-r-2 border-black font-mono">13:00 - 15:30</td>
-              <td class="p-3 font-bold border-r-2 border-black">Elektronika Analog</td>
-              <td class="p-3 border-r-2 border-black">JICA lt3.Lab Elektronika</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">03</td>
-              <td class="p-3 font-bold border-r-2 border-black">Selasa</td>
-              <td class="p-3 border-r-2 border-black font-mono">08:40 - 10:20</td>
-              <td class="p-3 font-bold border-r-2 border-black">Fisika Modern</td>
-              <td class="p-3 border-r-2 border-black">JICA lt3.302</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">04</td>
-              <td class="p-3 font-bold border-r-2 border-black">Rabu</td>
-              <td class="p-3 border-r-2 border-black font-mono">08:40 - 10:20</td>
-              <td class="p-3 font-bold border-r-2 border-black">Olahraga dan Kebugaran</td>
-              <td class="p-3 border-r-2 border-black">Gymnasium</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">05</td>
-              <td class="p-3 font-bold border-r-2 border-black">Rabu</td>
-              <td class="p-3 border-r-2 border-black font-mono">10:20 - 12:00</td>
-              <td class="p-3 font-bold border-r-2 border-black">Seminar Pendidikan Agama Islam</td>
-              <td class="p-3 border-r-2 border-black">JICA lt3.304</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">06</td>
-              <td class="p-3 font-bold border-r-2 border-black">Rabu</td>
-              <td class="p-3 border-r-2 border-black font-mono">13:00 - 14:40</td>
-              <td class="p-3 font-bold border-r-2 border-black">Teknologi Informasi dan Komunikasi</td>
-              <td class="p-3 border-r-2 border-black">JICA lt4.402</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">07</td>
-              <td class="p-3 font-bold border-r-2 border-black">Kamis</td>
-              <td class="p-3 border-r-2 border-black font-mono">08:40 - 10:20</td>
-              <td class="p-3 font-bold border-r-2 border-black">Mekanika</td>
-              <td class="p-3 border-r-2 border-black">JICA lt3.302</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">08</td>
-              <td class="p-3 font-bold border-r-2 border-black">Kamis</td>
-              <td class="p-3 border-r-2 border-black font-mono">13:00 - 15:30</td>
-              <td class="p-3 font-bold border-r-2 border-black">Matematika Fisika II</td>
-              <td class="p-3 border-r-2 border-black">fpmipa-C lt3.302</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">09</td>
-              <td class="p-3 font-bold border-r-2 border-black">Jum'at</td>
-              <td class="p-3 border-r-2 border-black font-mono">07:00 - 08:40</td>
-              <td class="p-3 font-bold border-r-2 border-black">Landasan Pendidikan</td>
-              <td class="p-3 border-r-2 border-black">Gedung FPMIPA-B lt3..304</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-            <tr class="hover:bg-amber-50">
-              <td class="p-3 font-mono text-center border-r-2 border-black font-bold">10</td>
-              <td class="p-3 font-bold border-r-2 border-black">Jum'at</td>
-              <td class="p-3 border-r-2 border-black font-mono">13:00 - 14:40</td>
-              <td class="p-3 font-bold border-r-2 border-black">Mekanika</td>
-              <td class="p-3 border-r-2 border-black">JICA lt3.305</td>
-              <td class="p-3 text-center"><span class="px-2 py-0.5 bg-nb-yellow border border-black font-display text-[10px]">PROSES</span></td>
-            </tr>
-
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ================= 9. HUBUNGI SAYA (KONTAK & FORMULIR) ================= -->
-    <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
-      <!-- Kontak Info -->
-      <div class="lg:col-span-5 space-y-4">
-        <span class="bg-nb-yellow px-3 py-1 font-display text-xs border-2 border-black shadow-[2px_2px_0px_#121212]">
-          HUBUNGI SAYA
-        </span>
-        <h2 class="font-display text-3xl sm:text-5xl">MARI TERHUBUNG.</h2>
-        <p class="text-zinc-700 text-sm sm:text-base leading-relaxed">
-          Terbuka untuk diskusi akademik, kolaborasi penelitian, proyek, kegiatan mahasiswa, dan pertukaran ide.
-        </p>
-
-        <div class="space-y-3 pt-2">
-          
-          <a href="mailto:ilhamphy5@student.upi.edu" class="card-brutal p-4 bg-white flex items-center gap-3">
-            <span class="w-10 h-10 bg-nb-yellow border-2 border-black font-display text-base flex items-center justify-center">@</span>
-            <div>
-              <strong class="font-display text-xs block">EMAIL MAHASISWA</strong>
-              <span class="text-xs text-zinc-700">ilhamphy5@student.upi.edu</span>
-            </div>
-          </a>
-
-          <a href="https://instagram.com/iamm00nlight_" target="_blank" rel="noopener noreferrer" class="card-brutal p-4 bg-white flex items-center gap-3">
-            <span class="w-10 h-10 bg-nb-orange text-white border-2 border-black font-display text-xs flex items-center justify-center">IG</span>
-            <div>
-              <strong class="font-display text-xs block">INSTAGRAM</strong>
-              <span class="text-xs text-zinc-700">@iamm00nlight_</span>
-            </div>
-          </a>
-
-          <a href="https://github.com/ilhamcahyap" target="_blank" rel="noopener noreferrer" class="card-brutal p-4 bg-white flex items-center gap-3">
-            <span class="w-10 h-10 bg-nb-green border-2 border-black font-display text-xs flex items-center justify-center">GIT</span>
-            <div>
-              <strong class="font-display text-xs block">GITHUB</strong>
-              <span class="text-xs text-zinc-700">github.com/ilhamcahyap</span>
-            </div>
-          </a>
-
-        </div>
-      </div>
-
-      <!-- Formulir Kirim Pesan Interaktif -->
-      <div class="lg:col-span-7 card-brutal p-6 sm:p-8 bg-white">
-        <h3 class="font-display text-2xl mb-1">KIRIM PESAN LANGSUNG</h3>
-        <p class="text-zinc-600 text-xs mb-6">Tinggalkan pesan untuk keperluan akademik atau kolaborasi.</p>
-
-        <form id="contactForm" class="space-y-4" onsubmit="handleFormSubmit(event)">
-          <div>
-            <label class="block font-display text-xs uppercase mb-1">NAMA LENGKAP</label>
-            <input type="text" required placeholder="Nama Anda..." 
-                   class="w-full p-3 border-3 border-black font-medium text-xs sm:text-sm bg-[#fbf6ea] focus:bg-white outline-none focus:ring-2 focus:ring-black">
-          </div>
-
-          <div>
-            <label class="block font-display text-xs uppercase mb-1">EMAIL / KONTAK</label>
-            <input type="email" required placeholder="email@contoh.com..." 
-                   class="w-full p-3 border-3 border-black font-medium text-xs sm:text-sm bg-[#fbf6ea] focus:bg-white outline-none focus:ring-2 focus:ring-black">
-          </div>
-
-          <div>
-            <label class="block font-display text-xs uppercase mb-1">PESAN / TUJUAN</label>
-            <textarea rows="4" required placeholder="Tuliskan pesan atau topik diskusi di sini..." 
-                      class="w-full p-3 border-3 border-black font-medium text-xs sm:text-sm bg-[#fbf6ea] focus:bg-white outline-none focus:ring-2 focus:ring-black"></textarea>
-          </div>
-
-          <button type="submit" class="btn-brutal w-full py-3.5 bg-nb-yellow font-display text-xs sm:text-sm uppercase tracking-wider">
-            KIRIM PESAN SEKARANG →
-          </button>
-
-          <div id="formSuccess" class="hidden p-3 bg-nb-green border-2 border-black font-display text-xs text-center">
-            ✓ Pesan Anda telah dicatat! Terima kasih telah terhubung.
-          </div>
-        </form>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="bg-black text-white border-t-4 border-black py-12 px-4 sm:px-8 mt-20">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
-      
-      <div class="md:col-span-6 space-y-3">
-        <h2 class="font-display text-2xl text-nb-yellow">ILHAM CAHYA PURNAMA</h2>
-        <p class="text-zinc-400 text-xs sm:text-sm max-w-md leading-relaxed">
-          Personal academic portfolio untuk mendokumentasikan pendidikan, penelitian, publikasi, proyek, dan perjalanan belajar.
-        </p>
-      </div>
-
-      <div class="md:col-span-3 space-y-2 text-xs">
-        <h3 class="font-display text-sm text-white mb-2">NAVIGASI</h3>
-        <div><a href="#about" class="text-zinc-400 hover:text-nb-yellow">Tentang</a></div>
-        <div><a href="#education" class="text-zinc-400 hover:text-nb-yellow">Pendidikan</a></div>
-        <div><a href="#research" class="text-zinc-400 hover:text-nb-yellow">Penelitian</a></div>
-        <div><a href="#publications" class="text-zinc-400 hover:text-nb-yellow">Publikasi</a></div>
-      </div>
-
-      <div class="md:col-span-3 space-y-2 text-xs">
-        <h3 class="font-display text-sm text-white mb-2">LAINNYA</h3>
-        <div><a href="#gallery" class="text-zinc-400 hover:text-nb-yellow">Galeri</a></div>
-        <div><a href="#schedule" class="text-zinc-400 hover:text-nb-yellow">Jadwal Kuliah</a></div>
-        <div><a href="#contact" class="text-zinc-400 hover:text-nb-yellow">Kontak</a></div>
-        <div><a href="#home" class="text-nb-yellow font-bold">↑ Kembali ke atas</a></div>
-      </div>
-
-    </div>
-
-    <div class="max-w-6xl mx-auto border-t border-zinc-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 font-bold gap-2">
-      <span>© 2026 ilhamcp511. All rights reserved.</span>
-      <span>Academic Portfolio • FPMIPA Universitas Pendidikan Indonesia</span>
-    </div>
-  </footer>
-
-  <script>
-    lucide.createIcons();
-
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      document.getElementById('formSuccess').classList.remove('hidden');
-      document.getElementById('contactForm').reset();
-    }
-  </script>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Ilham Cahya Purnama</div></footer>
+
+<dialog id="menu" aria-label="Menu">
+  <i style="--c:#cdd5d9"></i><i style="--c:#54616a"></i>
+  <div class="pane">
+    <div class="bar"><span class="brand">ilhamcp511</span><button class="open" id="close" type="button">Tutup</button></div>
+    <ul>
+      <li style="--i:0"><a href="#minat">Minat</a></li>
+      <li style="--i:1"><a href="#mekanika">Web Mekanika</a></li>
+      <li style="--i:2"><a href="#jadwal">Jadwal</a></li>
+      <li style="--i:3"><a href="#galeri">Galeri</a></li>
+      <li style="--i:4"><a href="#kontak">Kontak</a></li>
+    </ul>
+  </div>
+</dialog>
+
+<dialog id="lb" aria-labelledby="lbT">
+  <img id="lbI" alt="">
+  <div class="cap"><div><h3 id="lbT"></h3><p id="lbD"></p></div><button class="icb" type="button" id="lbX" aria-label="Tutup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+</dialog>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
+const EASE='cubic-bezier(.2,.8,.2,1)';
+const still=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(hover: none)');
+let moving=!still.matches,VH=innerHeight;
+const P={x:-1e4,y:-1e4,in:false}; /* kursor, koordinat layar */
+
+/* warna spektrum: t=0 merah (frekuensi rendah) sampai t=1 ungu (frekuensi tinggi) */
+const STOPS=[[255,66,56],[255,154,31],[245,217,10],[47,196,107],[31,182,232],[53,102,255],[138,63,252]];
+const spek=(t,a=1)=>{const x=clamp(t)*6,i=Math.min(5,x|0),f=x-i,c=STOPS[i].map((v,k)=>Math.round(lerp(v,STOPS[i+1][k],f)));return`rgba(${c},${a})`};
+const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,h]};
+
+/* modul yang digambar tiap frame, hanya saat terlihat */
+const mods=[],io=new IntersectionObserver(es=>es.forEach(e=>{const m=mods.find(m=>m.el===e.target);m.on=e.isIntersecting;if(m.on){m.enter?.();if(!moving)m.still?.()}}),{rootMargin:'40px'});
+const mod=m=>{m.on=false;mods.push(m);io.observe(m.el);return m};
+
+const potong=el=>{ /* teks jadi kata dan huruf; pembaca layar tetap membaca teks utuh */
+  const s=el.textContent.trim(),b=document.createElement('span');b.className='sr';b.textContent=s;el.replaceChildren(b);
+  s.split(' ').forEach((k,i)=>{if(i)el.append(' ');const w=document.createElement('span');w.className='w';w.ariaHidden='true';for(const c of k){const n=document.createElement('span');n.className='ch';n.textContent=c;w.append(n)}el.append(w)});
+  return $$('.ch',el);
+};
+
+/* ---------- nama dan email (Variable Proximity + Text Pressure) ---------- */
+/* huruf di dekat kursor menebal, huruf lain menyempit secukupnya sehingga panjang baris tetap */
+const tekan=(el,{rest,peak,cond,R})=>{
+  const L=potong(el).map(n=>({n,v:0})),set=(o,w,g)=>o.n.style.fontVariationSettings=`"wdth" ${w.toFixed(1)},"wght" ${g.toFixed(0)}`;
+  let lines=[],sapu=-1;
+  const m=mod({el,
+    size(){
+      for(const[k,[w,g]]of Object.entries({p:peak,c:cond,r:rest})){L.forEach(o=>set(o,w,g));L.forEach(o=>o[k]=o.n.getBoundingClientRect().width)}
+      lines=Object.values(L.reduce((a,o)=>{const r=o.n.getBoundingClientRect();o.x=r.left+r.width/2+scrollX;o.y=r.top+r.height/2+scrollY;(a[Math.round(o.n.offsetTop)]??=[]).push(o);return a},{}));
+    },
+    sapu(){sapu=0},
+    step(dt){
+      let px=P.x+scrollX,py=P.y+scrollY;
+      if(sapu>=0){sapu+=dt*.42;const a=lines[0],z=lines.at(-1);if(!a)return;const i=Math.min(lines.length-1,sapu*lines.length|0),ln=lines[i]||z,f=sapu*lines.length-i;px=lerp(ln[0].x-R,ln.at(-1).x+R,f);py=ln[0].y;if(sapu>=1)sapu=-1}
+      const k=1-Math.exp(-dt*9);let hidup=false;
+      for(const ln of lines){let lebih=0,ruang=0;
+        for(const o of ln){const d=Math.hypot(o.x-px,(o.y-py)*1.15)/R,t=d<1?(1-d*d)**2:0;o.v+=(t-o.v)*k;if(o.v<.002)o.v=0;else hidup=true;lebih+=o.v*(o.p-o.r);ruang+=(1-o.v)*(o.r-o.c)}
+        const s=ruang>0?clamp(lebih*1.18/ruang):0;
+        if(hidup||m.hidup)for(const o of ln)set(o,lerp(lerp(rest[0],cond[0],s),peak[0],o.v),lerp(rest[1],peak[1],o.v));
+      }
+      m.hidup=hidup;
+      if(touch.matches&&sapu<0&&(m.jam=(m.jam||0)+dt)>4){m.jam=0;sapu=0}
+    }});
+  m.L=L;return m;
+};
+const nama=tekan($('#nama'),{rest:[104,250],peak:[104,820],cond:[84,250],R:230});
+const mail=tekan($('#mail'),{rest:[100,300],peak:[122,800],cond:[78,300],R:260});
+
+/* ---------- teks berputar (Rotating Text) ---------- */
+(()=>{
+  const el=$('#rot'),kata=['fisika','astronomi','komputasi & data','instrumentasi','sains terapan'];let i=0,t=0;
+  const isi=s=>{el.textContent='';return[...s].map(c=>{const n=document.createElement('span');n.textContent=c;el.append(n);return n})};
+  let h=isi(kata[0]);
+  mod({el,step(dt){if((t+=dt)<2.6)return;t=-9;
+    const w0=el.offsetWidth,lama=document.createElement('span');lama.className='lama';lama.append(...h);el.style.width='auto';
+    const tua=h;h=isi(kata[i=(i+1)%kata.length]);const w1=el.offsetWidth;el.append(lama);el.style.width=w0+'px';el.offsetWidth;el.style.width=w1+'px';
+    tua.forEach((n,k)=>n.animate([{transform:'none'},{transform:'translateY(-110%)'}],{duration:460,delay:k*20,easing:'cubic-bezier(.5,0,.3,1)',fill:'both'}));
+    h.forEach((n,k)=>n.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:620,delay:90+k*22,easing:EASE,fill:'backwards'}));
+    setTimeout(()=>{lama.remove();t=0},480+tua.length*20)}});
+})();
+
+/* ---------- gulir: judul mengambang (Scroll Float) dan kutipan (Scroll Reveal) ---------- */
+const heads=$$('.float').map(el=>({el,L:potong(el),p:-1})),kt=$('#kutip');
+potong(kt);const kata=$$('.w',kt);let kp=-1;
+const back=t=>{const c=1.4;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
+const ukurGulir=()=>{for(const h of heads)h.top=h.el.getBoundingClientRect().top+scrollY;const r=kt.getBoundingClientRect();kt.top=r.top+scrollY;kt.h=r.height};
+const gulir=()=>{
+  const y=scrollY,diam=!moving;
+  for(const h of heads){const p=diam?1:clamp((y+VH*.98-h.top)/(VH*.36));if(p===h.p)continue;h.p=p;const n=h.L.length;
+    h.L.forEach((c,i)=>{const q=clamp(p*1.7-.7*i/n);c.style.opacity=clamp(q*3);c.style.transform=q>=1?'none':`translateY(${((1-back(q))*105).toFixed(1)}%) scale(${lerp(.72,1,q).toFixed(3)},${lerp(1.9,1,q).toFixed(3)})`})}
+  const p=diam?1:clamp((y+VH*.86-kt.top)/(kt.h+VH*.3));
+  if(p!==kp){kp=p;const n=kata.length;kt.style.transform=`rotate(${((1-clamp(p*1.6))*2.4).toFixed(2)}deg)`;
+    kata.forEach((w,i)=>{const q=clamp(p*(n+6)-i,0,6)/6;w.style.opacity=(.12+.88*q).toFixed(3);w.style.filter=q>=1?'none':`blur(${((1-q)*7).toFixed(1)}px)`})}
+  $('#veil').classList.toggle('on',y>30);
+  const m=$('#mekanika').getBoundingClientRect();for(const n of[$('#nav'),$('#veil')])n.classList.toggle('dark',m.top<34&&m.bottom>34);
+};
+
+/* ---------- dawai pembatas: senar putih yang pecah jadi warna saat dipetik ---------- */
+$$('.dawai').forEach(el=>{
+  const cv=$('canvas',el),N=140,U=[0,.22,.45,.75,1].map((c,j)=>({c:spek(c),k:.2*(1+.13*(j-2)),u:new Float32Array(N),v:new Float32Array(N)}));
+  let grab=null,tidur=false,acc=0,py=null;
+  const petik=(x,a)=>{const m=clamp(x,.03,.97)*(N-1);for(const s of U)for(let i=1;i<N-1;i++){s.u[i]=a*(i<m?i/m:(N-1-i)/(N-1-m));s.v[i]=0}tidur=false};
+  const draw=()=>{const[c,w,h]=fit(cv);c.clearRect(0,0,w,h);c.lineWidth=1.5;c.lineJoin='round';
+    if(tidur){c.strokeStyle='#10181d';c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();return}
+    c.globalCompositeOperation='multiply';
+    for(const s of U){c.strokeStyle=s.c;c.beginPath();for(let i=0;i<N;i++){const x=i/(N-1)*w,y=h/2+s.u[i];i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+    c.globalCompositeOperation='source-over'};
+  el.addEventListener('pointermove',e=>{if(!moving)return;const r=el.getBoundingClientRect(),y=e.clientY-r.top-r.height/2,x=(e.clientX-r.left)/r.width;
+    if(!grab&&(Math.abs(y)<10||py!==null&&py*y<0))grab=1;py=y;
+    if(grab){if(Math.abs(y)>r.height*.42)grab=null;else petik(x,y)}});
+  el.addEventListener('pointerleave',()=>{grab=null;py=null});
+  mod({el,size:()=>draw(),still(){tidur=true;draw()},
+    enter(){if(moving&&!this.sudah){this.sudah=1;setTimeout(()=>petik(.3,-44),250)}},
+    step(dt){
+      if(tidur)return;
+      if(!grab){acc=Math.min(acc+dt*240,12);while(acc>=1){acc--;for(const s of U){const{u,v,k}=s;for(let i=1;i<N-1;i++)v[i]=(v[i]+k*(u[i-1]-2*u[i]+u[i+1]))*.9965;for(let i=1;i<N-1;i++)u[i]+=v[i]}}
+        let m=0;for(const s of U)for(let i=0;i<N;i+=3)m=Math.max(m,Math.abs(s.u[i]),Math.abs(s.v[i])*4);if(m<.25)tidur=true}
+      draw()}});
+  tidur=true;
+});
+
+/* ---------- minat (Flowing Menu) dengan gambar kecil yang hidup ---------- */
+(()=>{
+  const garis=(c,w)=>{const g=c.createLinearGradient(w*.1,0,w*.9,0);for(let i=0;i<=6;i++)g.addColorStop(i/6,spek(i/6));return g};
+  const G=[
+    (c,w,h,t)=>{c.beginPath();for(let x=w*.1;x<=w*.9;x+=2){const s=(x/w-.1)/.8,y=h/2+Math.sin(s*Math.PI*3)*Math.cos(t*3.4)*h*.3;x===w*.1?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()},
+    (c,w,h,t)=>{const a=w*.33,e=.62,b=h*.32;c.beginPath();c.ellipse(w/2,h/2,a,b,0,0,TAU);c.stroke();let E=t;for(let i=0;i<5;i++)E-=(E-e*Math.sin(E)-t)/(1-e*Math.cos(E));c.fillStyle='#fff';c.beginPath();c.arc(w/2+a*e,h/2,4.5,0,TAU);c.fill();c.beginPath();c.arc(w/2+a*Math.cos(E),h/2-b*Math.sin(E),3,0,TAU);c.fill()},
+    (c,w,h,t)=>{for(let i=0;i<13;i++){const z=(i-6)/2.5,k=Math.exp(-z*z/2)*(.86+.14*Math.sin(t*2.6+i*1.9)),x=w*.14+i*w*.06;c.beginPath();c.moveTo(x,h*.8);c.lineTo(x,h*.8-k*h*.58);c.stroke()}},
+    (c,w,h,t)=>{c.beginPath();for(let i=0;i<=160;i++){const s=i/160*TAU,x=w/2+Math.sin(3*s+t*.8)*w*.34,y=h/2+Math.sin(2*s)*h*.32;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()},
+    (c,w,h,t)=>{const x=w*.62+Math.cos(t*3)*w*.14,n=18;c.beginPath();c.moveTo(w*.1,h/2);for(let i=0;i<=n;i++)c.lineTo(lerp(w*.16,x-16,i/n),h/2+(i%2?-1:1)*h*.13*(i>0&&i<n));c.lineTo(x-10,h/2);c.stroke();c.fillStyle='#fff';c.fillRect(x-10,h/2-10,20,20)}];
+  const rows=$$('#rows .row').map((el,i)=>{
+    const t=[$('h3',el).textContent,...el.dataset.t.split('|')],b=document.createElement('div');b.className='band';b.ariaHidden='true';
+    const ul='<ul>'+t.map(s=>`<li>${s.replace('&','&amp;')}</li><li><canvas></canvas></li>`).join('')+'</ul>';
+    b.innerHTML=`<div><div class="trk">${ul.repeat(3)}</div></div>`;el.append(b);
+    return{el,b,in:b.firstChild,trk:$('.trk',b),cv:$$('canvas',b),x:0,buka:false,i};
+  });
+  const set=(r,buka,atas)=>{if(r.buka===buka)return;r.buka=buka;const d=atas?-101:101,T=moving?`transform .6s ${EASE}`:'none';
+    const g=(o,y,tr)=>{o.style.transition=tr;o.style.transform=`translateY(${y}%)`};
+    if(buka){r.b.style.visibility='visible';if(!r.jalan){g(r.b,d,'none');g(r.in,-d,'none');r.b.offsetWidth}g(r.b,0,T);g(r.in,0,T);r.jalan=1;gambar(r)}
+    else{g(r.b,d,T);g(r.in,-d,T);clearTimeout(r.tm);r.tm=setTimeout(()=>{if(!r.buka){r.b.style.visibility='hidden';r.jalan=0}},moving?620:0)}};
+  let t=0;
+  const gambar=r=>{const[c,w,h]=fit(r.cv[0]);if(!w)return;c.clearRect(0,0,w,h);c.strokeStyle=garis(c,w);c.lineWidth=2;c.lineCap='round';c.lineJoin='round';G[r.i](c,w,h,t);
+    for(const v of r.cv.slice(1)){const[k]=fit(v);k.clearRect(0,0,w,h);k.drawImage(r.cv[0],0,0,w,h)}};
+  rows.forEach(r=>{const sisi=e=>{const b=r.el.getBoundingClientRect();return e.clientY-b.top<b.height/2};
+    r.el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(r,true,sisi(e))});
+    r.el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(r,false,sisi(e))})});
+  let turun=true,y0=0;
+  mod({el:$('#rows'),rows,step(dt){t+=dt;
+    if(touch.matches){if(scrollY!==y0){turun=scrollY>y0;y0=scrollY}for(const r of rows){const b=r.el.getBoundingClientRect(),c=VH*.46;set(r,b.top<c&&b.bottom>c,!turun)}}
+    for(const r of rows)if(r.jalan){const w=r.trk.scrollWidth/3;r.x=(r.x+dt*70)%w;r.trk.style.transform=`translateX(${-r.x}px)`;gambar(r)}}});
+})();
+
+/* ---------- gelombang pendulum (Threads) ---------- */
+(()=>{
+  const cv=$('#pend'),N=19,N0=24,TH=.5,G9=9.81; /* pendulum ke-i berayun 24+i kali dalam 60 detik */
+  const pd=[...Array(N)].map((_,i)=>{const T=60/(N0+i);return{w:TAU/T,L:G9*T*T/(4*Math.PI**2),z:(i/(N-1)-.5)*2.5,c:spek(i/(N-1)),s:i/(N-1)}});
+  let t=0,tarik=0,dari=null,yaw=.66,pit=.17,gt=[yaw,pit];
+  const sudut=(p,t)=>TH*Math.cos(p.w*t);
+  const ctr=$('#ctr');ctr.innerHTML=('<b>'+[...'0123456789'].map(d=>`<i>${d}</i>`).join('')+'</b>').repeat(2);
+  let angka=-1;const hitung=()=>{const s=Math.ceil(60-t%60);if(s===angka)return;angka=s;[...String(s).padStart(2,'0')].forEach((d,i)=>ctr.children[i].style.transform=`translateY(${-d*1.2}em)`)};
+  const draw=()=>{
+    const[c,W,H]=fit(cv);c.clearRect(0,0,W,H);const kecil=W<=900;
+    const S=kecil?Math.min(W*.8,430):Math.min(H*.76,W*.44,(W-540)*.76),cx=kecil?W*.52:W*(W<1200?.765:.735),cy=kecil?H-S*1.22:H*.5-S*.5;
+    const cY=Math.cos(yaw),sY=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit);
+    const pr=(x,y,z)=>{const X=x*cY+z*sY,Z=-x*sY+z*cY,Y=y*cP-Z*sP,D=y*sP+Z*cP,k=4.2/(4.2+D);return[cx+X*k*S*.52,cy-Y*k*S*.52,k,D]};
+    const pos=(p,a)=>pr(Math.sin(a)*p.L,-Math.cos(a)*p.L,p.z);
+    const ang=p=>dari?lerp(dari.get(p),TH,1-(1-tarik)**3):sudut(p,t);
+    /* batang */
+    const a=pr(0,0,-1.36),b=pr(0,0,1.36);c.strokeStyle='rgba(238,242,244,.75)';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+    /* helai: posisi yang baru dilewati, dihubungkan jadi satu kurva */
+    if(!dari){const K=20;for(let k=K;k>=0;k--){const q=pd.map(p=>pos(p,sudut(p,t-k*.028))),g=c.createLinearGradient(q[0][0],q[0][1],q[N-1][0],q[N-1][1]),al=k?.34*(1-k/K)**1.6:.85;
+      for(let i=0;i<=6;i++)g.addColorStop(i/6,spek(i/6,al));c.strokeStyle=g;c.lineWidth=k?1:1.5;c.beginPath();c.moveTo(q[0][0],q[0][1]);
+      for(let i=1;i<N-1;i++)c.quadraticCurveTo(q[i][0],q[i][1],(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2);c.lineTo(q[N-1][0],q[N-1][1]);c.stroke()}}
+    pd.map(p=>({p,q:pos(p,ang(p)),o:pr(0,0,p.z)})).sort((x,y)=>y.q[3]-x.q[3]).forEach(({p,q,o})=>{
+      c.strokeStyle='rgba(238,242,244,.26)';c.lineWidth=1;c.beginPath();c.moveTo(o[0],o[1]);c.lineTo(q[0],q[1]);c.stroke();
+      const r=S*.0215*q[2],g=c.createRadialGradient(q[0]-r*.35,q[1]-r*.4,r*.1,q[0],q[1],r);g.addColorStop(0,'#fff');g.addColorStop(.35,p.c);g.addColorStop(1,spek(p.s,.78));c.fillStyle='#0c1216';c.beginPath();c.arc(q[0],q[1],r,0,TAU);c.fill();c.fillStyle=g;c.fill()});
+  };
+  $('#lepas').addEventListener('click',()=>{dari=new Map(pd.map(p=>[p,sudut(p,t)]));tarik=0;if(!moving){dari=null;t=0;hitung();draw()}});
+  const el=$('#mekanika');
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();gt=[.66+(e.clientX/r.width-.5)*.7,.17+((e.clientY-r.top)/r.height-.5)*.3]});
+  el.addEventListener('pointerleave',()=>gt=[.66,.17]);
+  mod({el,pd,size:()=>draw(),waktu:v=>v===undefined?t:t=v,still(){if(t<1)t=13.6;hitung();draw()},
+    step(dt){const k=1-Math.exp(-dt*3);yaw+=(gt[0]-yaw)*k;pit+=(gt[1]-pit)*k;
+      if(dari){tarik+=dt/1.1;if(tarik>=1){dari=null;t=0}}else t+=dt;hitung();draw()}});
+})();
+
+/* ---------- jadwal (True Focus + Animated List) ---------- */
+(()=>{
+  const J={Senin:[['07.00–08.40','Fisika Modern','JICA lt. 3, ruang 305'],['13.00–15.30','Elektronika Analog','JICA lt. 3, Lab Elektronika']],
+    Selasa:[['08.40–10.20','Fisika Modern','JICA lt. 3, ruang 302']],
+    Rabu:[['08.40–10.20','Olahraga dan Kebugaran','Gymnasium'],['10.20–12.00','Seminar Pendidikan Agama Islam','JICA lt. 3, ruang 304'],['13.00–14.40','Teknologi Informasi dan Komunikasi','JICA lt. 4, ruang 402']],
+    Kamis:[['08.40–10.20','Mekanika','JICA lt. 3, ruang 302'],['13.00–15.30','Matematika Fisika II','FPMIPA-C lt. 3, ruang 302']],
+    Jumat:[['07.00–08.40','Landasan Pendidikan','FPMIPA-B lt. 3, ruang 304'],['13.00–14.40','Mekanika','JICA lt. 3, ruang 305']]};
+  const H=Object.keys(J),box=$('#days'),kul=$('#kul'),hari=new Date().getDay();let aktif=hari>=1&&hari<=5?hari-1:0;
+  box.innerHTML='<span class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'+H.map((h,i)=>`<button type="button" role="tab" id="h${i}" aria-controls="kul">${h}</button>`).join('');
+  const B=$$('button',box),fr=$('.frame',box);
+  const bidik=()=>{const b=B[aktif];fr.style.width=b.offsetWidth+'px';fr.style.height=b.offsetHeight+'px';fr.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`};
+  const pilih=(i,gerak)=>{aktif=i;B.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});bidik();kul.setAttribute('aria-labelledby','h'+i);
+    kul.innerHTML=J[H[i]].map(([t,c,r])=>`<li><span class="t">${t}</span><span class="c">${c}</span><span class="r">${r}</span></li>`).join('');
+    if(gerak&&moving)$$('li',kul).forEach((l,k)=>l.animate([{opacity:0,transform:'translateY(36px) scale(.96)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'none'}],{duration:620,delay:k*85,easing:EASE,fill:'backwards'}))};
+  B.forEach((b,i)=>{b.addEventListener('click',()=>pilih(i,true));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+5)%5;pilih(n,true);B[n].focus()}})});
+  pilih(aktif);
+  mod({el:box,size:bidik,enter(){if(!this.sudah){this.sudah=1;pilih(aktif,true)}}});
+})();
+
+/* ---------- galeri melengkung (Circular Gallery + Glare Hover) ---------- */
+(()=>{
+  const F=[[1,1000,750,'Eksperimen laboratorium','Praktikum fisika di laboratorium FPMIPA UPI.','Mahasiswa berjas lab berfoto di laboratorium'],
+    [3,800,1066,'Kuliah lapangan KDBA, Imah Noong','Mengamati benda langit di kuliah lapangan KDBA.','Rombongan kuliah lapangan di depan tulisan Imah Noong'],
+    [5,1000,562,'Pengukuhan Guru Besar','Perayaan pengukuhan Guru Besar di UPI.','Foto bersama di perayaan pengukuhan Guru Besar'],
+    [4,960,1280,'Panitia PASOSORE','Bersama panitia acara PASOSORE.','Panitia PASOSORE di depan gedung FPMIPA UPI'],
+    [2,1000,750,'Olahraga dan Kebugaran','Kuliah Olahraga dan Kebugaran di Gymnasium UPI.','Foto bersama di Gymnasium UPI'],
+    [6,1000,750,'Kegiatan akademik','Perkuliahan dan diskusi mahasiswa.','Foto bersama di ruang kelas']];
+  const arc=$('#arc'),lb=$('#lb'),lbI=$('#lbI');let C=[],x=0,v=0,tuju=null,W=0,R=2400,drag=null,geser=0,diam=false;
+  [0,1].forEach(d=>F.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='shot';if(d){b.ariaHidden='true';b.tabIndex=-1}
+    b.innerHTML=`<span class="f"><img src="image/web/kegiatan-${f[0]}.jpg" width="${f[1]}" height="${f[2]}" alt="${f[5]}" draggable="false" decoding="async"></span><b>${f[3]}</b>`;
+    b.addEventListener('click',()=>{if(geser<6)buka(f,$('img',b))});
+    b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))tuju=dekat(C[i].m)});
+    arc.append(b);C.push({b,f})}));
+  const mod1=(a,n)=>((a%n)+n)%n,dekat=m=>{let d=mod1(m-x+W/2,W)-W/2;return x+d};
+  const size=()=>{const h=$('.f',arc).clientHeight,gap=arc.clientWidth<700?20:36;let s=0;C.forEach(c=>{c.w=h*c.f[1]/c.f[2];c.b.style.width=c.w+'px';c.b.style.marginLeft=-c.w/2+'px';c.m=s+c.w/2;s+=c.w+gap});W=s;R=Math.max(1700,arc.clientWidth*2.5);if(!size.ok){size.ok=1;x=C[0].m}tata()};
+  const tata=()=>{for(const c of C){const d=mod1(c.m-x+W/2,W)-W/2,a=d/R,ada=Math.abs(d)<arc.clientWidth/2+c.w;c.b.style.visibility=ada?'visible':'hidden';if(ada)c.b.style.transform=`translate(${(R*Math.sin(a)).toFixed(1)}px,${(R*(1-Math.cos(a))).toFixed(1)}px) rotate(${a.toFixed(4)}rad)`}};
+  const langkah=s=>{const p=tuju??x,d=C.map(c=>({c,d:mod1(c.m-p+W/2,W)-W/2})).filter(o=>o.d*s>8).sort((a,b)=>Math.abs(a.d)-Math.abs(b.d))[0];tuju=p+d.d;v=0;if(!moving){x=tuju;tuju=null;tata()}};
+  $('#prev').addEventListener('click',()=>langkah(-1));$('#next').addEventListener('click',()=>langkah(1));
+  arc.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,t:performance.now()};geser=0;v=0;tuju=null});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,n=performance.now(),dt=Math.max(1,n-drag.t);geser+=Math.abs(dx);if(geser>6)arc.classList.add('drag');x-=dx;v=clamp(.6*v+.4*(-dx/dt*1000),-2600,2600);drag={x:e.clientX,t:n};if(!moving)tata()});
+  const lepas=()=>{if(!drag)return;if(performance.now()-drag.t>90)v=0;drag=null;arc.classList.remove('drag')};
+  addEventListener('pointerup',lepas);addEventListener('pointercancel',lepas);
+  arc.addEventListener('pointerenter',e=>diam=e.pointerType==='mouse');arc.addEventListener('pointerleave',()=>diam=false);
+  const buka=(f,th)=>{const r=th.getBoundingClientRect();lbI.src=th.src;lbI.width=f[1];lbI.height=f[2];lbI.alt=f[5];$('#lbT').textContent=f[3];$('#lbD').textContent=f[4];lb.showModal();
+    const big=new Image;big.onload=()=>{if($('#lbT').textContent===f[3])lbI.src=big.src};big.src=`image/kegiatan-${f[0]}.jpg`;
+    if(moving){const q=lbI.getBoundingClientRect();lbI.animate([{transform:`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top+r.height/2-q.top-q.height/2}px) scale(${r.width/q.width})`},{transform:'none'}],{duration:620,easing:EASE});$('.cap').animate([{opacity:0},{opacity:0,offset:.5},{opacity:1}],{duration:700})}};
+  $('#lbX').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  mod({el:arc,size,still:tata,geserKe:()=>x,step(dt){
+    if(!drag){if(tuju!==null){x+=(tuju-x)*(1-Math.exp(-dt*7));if(Math.abs(tuju-x)<.3){x=tuju;tuju=null;this.jeda=3}}
+      else{x+=v*dt;v*=Math.exp(-dt*2.4);if(Math.abs(v)<4)v=0;this.jeda=Math.max(0,(this.jeda||0)-dt);const s=diam||lb.open||this.jeda||arc.contains(document.activeElement)?0:22;this.s=lerp(this.s||0,s,1-Math.exp(-dt*3));x+=this.s*dt}}
+    tata()}});
+})();
+
+/* ---------- navigasi, magnet, teks teracak ---------- */
+(()=>{
+  const A=$$('#links a'),g=$('#glide');let kini=null;
+  const ke=a=>{g.style.width=a?a.offsetWidth+'px':0;if(a)g.style.transform=`translateX(${a.parentNode.offsetLeft}px)`};
+  A.forEach(a=>a.addEventListener('pointerenter',()=>ke(a)));$('#links').addEventListener('pointerleave',()=>ke(kini));
+  const o=new IntersectionObserver(es=>{for(const e of es)e.target.terlihat=e.isIntersecting;kini=A.find(a=>$(a.hash).terlihat)||null;A.forEach(a=>a===kini?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));ke(kini)},{rootMargin:'-45% 0px -54% 0px'});
+  A.forEach(a=>o.observe($(a.hash)));
+  const m=$('#menu');$('#open').addEventListener('click',()=>m.showModal());$('#close').addEventListener('click',()=>m.close());$$('a',m).forEach(a=>a.addEventListener('click',()=>m.close()));
+  addEventListener('resize',()=>{ke(kini);if(innerWidth>900&&m.open)m.close()});
+  addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY;if(!moving||e.pointerType!=='mouse')return;
+    for(const b of $$('[data-magnet]')){const r=b.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,n=Math.abs(dx)<r.width/2+60&&Math.abs(dy)<r.height/2+60;b.style.transform=n?`translate(${(dx*.22).toFixed(1)}px,${(dy*.3).toFixed(1)}px)`:''}});
+  document.documentElement.addEventListener('pointerleave',()=>{P.x=P.y=-1e4});
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')P.x=P.y=-1e4});
+  const acak=(el,s)=>{clearInterval(el.tm);if(!moving){el.textContent=s;return}el.style.minWidth=el.offsetWidth+'px';let i=0;const h='abcdefghijklmnopqrstuvwxyz0123456789@._/';el.tm=setInterval(()=>{i+=.7;el.textContent=[...s].map((c,k)=>k<i||c===' '?c:h[Math.random()*h.length|0]).join('');if(i>=s.length)clearInterval(el.tm)},28)};
+  $$('.soc').forEach(a=>{const s=$('span',a),t=s.textContent;a.addEventListener('pointerenter',()=>acak(s,t));a.addEventListener('focus',()=>acak(s,t))});
+  const sl=$('#salin'),alamat='ilhamphy5@student.upi.edu';sl.setAttribute('aria-live','polite');
+  sl.addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(alamat)}catch{const t=document.createElement('textarea');t.value=alamat;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+    acak(sl,ok?'Alamat tersalin':'Gagal menyalin');clearTimeout(sl.kb);sl.kb=setTimeout(()=>acak(sl,'Salin alamat email'),2600)});
+})();
+
+/* ---------- jeda, ukuran, dan putaran frame ---------- */
+const IK={jeda:$('#pause').innerHTML,main:`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>`};
+const atur=m=>{moving=m;const b=$('#pause'),s=m?'Jeda gerak':'Jalankan gerak';b.innerHTML=m?IK.jeda:IK.main;b.setAttribute('aria-label',s);b.title=s;gulir();if(!m)mods.forEach(k=>k.on&&k.still?.())};
+$('#pause').addEventListener('click',()=>atur(!moving));
+still.addEventListener('change',()=>atur(!still.matches));
+const ukur=()=>{VH=innerHeight;mods.forEach(m=>m.size?.());ukurGulir();kp=-1;heads.forEach(h=>h.p=-1);gulir();if(!moving)mods.forEach(m=>m.on&&m.still?.())};
+let tu;addEventListener('resize',()=>{clearTimeout(tu);tu=setTimeout(ukur,120)});
+/* ---------- dua potret bergantian: yang lama turun ke dalam lingkaran, yang baru naik ---------- */
+(()=>{
+  const F=$$('#potret img'),JEDA=5,turun='translateY(102%)';let i=0,t=-1.5; /* detik; hitungan awal menunggu potret pertama selesai naik */
+  mod({el:$('#potret'),step(dt){
+    if((t+=dt)<JEDA||!F[1-i].naturalWidth)return;t=0;
+    const lama=F[i],baru=F[i=1-i];lama.classList.remove('on');baru.classList.add('on');
+    lama.animate([{transform:'none'},{transform:turun}],{duration:560,easing:'cubic-bezier(.55,0,.85,.4)'});
+    baru.animate([{transform:turun},{transform:'none'}],{duration:1000,delay:430,easing:EASE,fill:'backwards'});
+  }});
+})();
+
+addEventListener('scroll',gulir,{passive:true});
+let t0=0;const frame=n=>{const dt=Math.min(.05,(n-t0)/1000);t0=n;if(moving)for(const m of mods)if(m.on&&m.step)m.step(dt);requestAnimationFrame(frame)};
+
+/* huruf nama muncul dari kabur (Blur Text) */
+const masuk=()=>{
+  ukur();
+  if(moving){
+    nama.L.forEach((h,i)=>h.n.animate([{opacity:0,filter:'blur(18px)',transform:'translateY(-42%)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:900,delay:150+i*48,easing:EASE,fill:'backwards'}));
+    $('#potret img').animate([{opacity:0,transform:'translateY(7%)'},{opacity:1,transform:'none'}],{duration:1200,delay:250,easing:EASE,fill:'backwards'});
+    setTimeout(()=>nama.sapu(),1700)}
+  else atur(false);
+  document.documentElement.classList.remove('js');requestAnimationFrame(n=>{t0=n;frame(n)});
+};
+Promise.race([document.fonts.load('300 40px "Mona Sans"').then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,1500))]).then(masuk);
+addEventListener('load',()=>setTimeout(ukur,60));
+</script>
 </body>
 </html>
