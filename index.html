@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>/* alamat khusus: /#laporan-tik langsung membuka PDF laporan */
+(f=>{f();addEventListener("hashchange",f)})(()=>{if(location.hash==="#laporan-tik")location.replace("laporan-tik.pdf")})</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ilham Cahya Purnama, mahasiswa Fisika UPI</title>
 <meta name="description" content="Portofolio Ilham Cahya Purnama, mahasiswa S1 Fisika FPMIPA UPI Bandung: minat riset, proyek, jadwal kuliah, dan galeri.">
@@ -116,6 +118,7 @@ blockquote .w{will-change:opacity,filter}
 .nama{display:flex;justify-content:center;gap:0 28px}
 .nama a{font-size:19px;transition:opacity .3s}
 .nama.ada a:not(.ini){opacity:.4}
+.lap{margin-top:clamp(10px,1.8svh,18px);font-size:17px}
 .orbit{position:absolute;inset:0;isolation:isolate;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .orbit.tarik,.orbit.tarik *{cursor:grabbing}
 .orbit h2{transition:opacity .3s}
@@ -294,6 +297,7 @@ footer{padding:0 0 32px;color:var(--muted);font-size:15px}
         <li><a class="txt" data-p="cek" data-b="Buka di Telegram" href="https://t.me/cekinfopalsubot" target="_blank" rel="noopener">CekInfoBot</a><p class="sr">Bot Telegram yang memeriksa hoaks, tautan penipuan, dan berkas .apk di grup keluarga, lalu membalas dengan santun beserta sumbernya.</p></li>
         <li><a class="txt" data-p="mekanika" data-b="Buka aplikasinya" href="https://fismod-fzafaya8dnazbnad.indonesiacentral-01.azurewebsites.net/" target="_blank" rel="noopener">Web Mekanika</a><p class="sr">Simulasi mekanika yang bisa dicoba di browser, misalnya bola di atas piringan berputar, proyektil, dan bandul Foucault.</p></li>
       </ul>
+      <p class="lap"><a class="txt" href="2500253_ilham cahya purnama_laporan projek TIK.pdf" target="_blank" rel="noopener">Laporan bot telegram</a></p>
     </div>
     <a class="sat" data-p="siaga" style="--r:1.205" href="https://siagalongsor.web.id/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/siaga-1.webp" alt="" width="488" height="336" loading="lazy" decoding="async" draggable="false"></a>
     <a class="sat" data-p="cek" style="--r:0.996" href="https://t.me/cekinfopalsubot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="image/web/orbit/cek-1.webp" alt="" width="400" height="403" loading="lazy" decoding="async" draggable="false"></a>
@@ -539,7 +543,7 @@ const ruang=(W,H)=>{const hp=W<=900,sat=hp?clamp(W*.2,70,124):clamp(Math.min(W*.
   const rasio=()=>{const v=(di(3/M)[0]-di(-3/M)[0])/(6/M),m=yS*1.4;return Math.abs(v)<m?Math.sign(v||1)*m:v}; /* piksel per putaran di titik depan */
   el.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||seret?.on||masuk<1||e.target.closest('.nama a'))return;const i=S.indexOf(e.target.closest('.sat'));if(i>=0)buka(i);else if(e.target.closest('.kartu'))clearTimeout(tm);else if(pil>=0)nanti()});
   el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&pil>=0)nanti()});
-  el.addEventListener('pointerdown',e=>{jenis=e.pointerType;if(e.pointerType==='mouse'&&e.button||e.target.closest('.kartu,.nama a'))return;if(jenis!=='mouse'&&!e.target.closest('.sat'))tutup();seret={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,r:rasio(),j:[]}});
+  el.addEventListener('pointerdown',e=>{jenis=e.pointerType;if(e.pointerType==='mouse'&&e.button||e.target.closest('.kartu,.nama a,.lap a'))return;if(jenis!=='mouse'&&!e.target.closest('.sat'))tutup();seret={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,r:rasio(),j:[]}});
   el.addEventListener('pointermove',e=>{const d=seret;if(!d||e.pointerId!==d.id)return;const x=e.clientX-d.x;
     if(!d.on){if(Math.abs(x)<6)return;if(Math.abs(e.clientY-d.y)>Math.abs(x)){seret=null;return}d.on=true;d.a=x;d.m=man;luncur=0;tutup();try{el.setPointerCapture(d.id)}catch{}el.classList.add('tarik')}
     man=d.m+(x-d.a)/d.r;const t=performance.now();d.j.push([t,x]);while(d.j.length>2&&t-d.j[0][0]>100)d.j.shift();if(!moving)render()});
