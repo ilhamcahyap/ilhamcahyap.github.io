@@ -54,18 +54,19 @@ h2{font-size:clamp(44px,7vw,108px);margin-bottom:clamp(28px,5vh,56px)}
 .dok .pil{position:absolute;top:0;left:0;height:48px;width:0;border-radius:24px;background:var(--aksen);transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s;opacity:0}
 
 /* hero */
-.hero{--w:min(24vw,47svh,350px);position:relative;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:32px var(--tepi) 104px}
-.hero h1{font-size:min(14.2vw,21.5svh);line-height:.84;letter-spacing:-.045em;margin-left:-.05em;width:max-content}
-.hero h1 .k{display:block}
-.data{display:flex;gap:clamp(24px,4vw,64px);margin-top:clamp(24px,5svh,48px);max-width:min(60vw,920px)}
+/* seperti style 17: kartu di tengah, nama satu baris di bawahnya, status di kiri, pendidikan di kanan */
+.hero{--w:min(25vw,36svh,380px);position:relative;overflow-x:clip;min-height:100svh;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) var(--w) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);padding:0 var(--tepi) 96px}
+.hero h1{grid-area:2/1/3/4;justify-self:center;font-size:min((100vw - 2*var(--tepi))/9.6,18svh);line-height:1;letter-spacing:-.045em;white-space:nowrap;padding-top:clamp(14px,3svh,30px)}
+.hero h1 .k{display:inline-block}
+.hero h1 .k+.k{margin-left:.24em}
+.kiri,.kanan{grid-row:1;align-self:center;padding-top:44px;text-wrap:balance}
+.kiri{grid-column:1;font-size:clamp(18px,1.7vw,25px);line-height:1.4;letter-spacing:-.01em}
+.kanan{grid-column:3;justify-self:end;display:grid;gap:20px;font-size:clamp(15px,1.15vw,17px);line-height:1.45}
+.kanan b{display:block;font-weight:650}
+.kanan span{color:var(--redup)}
 .rot{display:inline-flex;vertical-align:bottom;overflow:hidden;position:relative;font-weight:700;height:1.4em;transition:width .6s var(--ease);white-space:pre}
 .rot span{display:inline-block}
 .rot .lama{position:absolute;left:0;top:0;display:flex}
-.data p{flex:1.15}
-.data p:first-child{font-size:clamp(18px,1.5vw,22px);line-height:1.4;flex:2}
-.data b{display:block;font-weight:650}
-.data span{color:var(--redup)}
-.data .rot,.data .rot span{color:inherit}
 #pita{stroke:var(--pekat)}
 .tali{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
 .kartu{position:absolute;z-index:3;left:0;top:0;width:var(--w);height:calc(var(--w)*1.36);transform-origin:50% 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;perspective:1200px;will-change:transform}
@@ -97,25 +98,26 @@ h2{font-size:clamp(44px,7vw,108px);margin-bottom:clamp(28px,5vh,56px)}
 .kutip blockquote{position:relative;font-size:min(8.200vw,13.400svh);line-height:1.02;letter-spacing:-.045em;font-weight:700;white-space:nowrap}
 .kutip .w{transition:opacity .35s,transform .6s var(--ease)}
 
-/* minat: baris yang dialiri pita topik dari sisi masuknya kursor (Flowing Menu) */
-#minat{background:var(--aksen);min-height:100svh;color:var(--di);padding:40px 0 88px;scroll-margin-top:0;display:flex;flex-direction:column}
-#minat h2,#proyek h2{font-size:clamp(28px,2.7vw,42px);margin:0;letter-spacing:-.02em}
-#minat h2{padding:0 var(--tepi) 28px}
-.alir{flex:1;display:grid;grid-auto-rows:minmax(90px,1fr);border-bottom:2px solid currentColor}
-.alir li{position:relative;overflow:hidden;border-top:2px solid currentColor;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8px var(--tepi)}
-.alir h3{font-size:min(6.2vw,10.500svh);letter-spacing:-.045em;line-height:1;white-space:nowrap}
-.alir p{font-size:clamp(16px,1.3vw,20px);line-height:1.4;max-width:42ch}
+/* minat: baris tipis yang dialiri pita topik dari sisi masuknya kursor (Flowing Menu), seperti style 17 */
+#minat{padding:clamp(88px,15svh,150px) 0;scroll-margin-top:-40px}
+#proyek h2{font-size:clamp(28px,2.7vw,42px);margin:0;letter-spacing:-.02em}
+#minat h2{font-size:clamp(46px,7vw,104px);font-weight:250;letter-spacing:-.045em;line-height:1;padding:0 var(--tepi);margin-bottom:clamp(36px,7svh,72px)}
+#minat h2 span{display:inline-block;white-space:pre}
+.alir{border-bottom:1px solid var(--garis)}
+.alir li{position:relative;overflow:hidden;border-top:1px solid var(--garis);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center;min-height:clamp(100px,14svh,132px);padding:0 var(--tepi)}
+.alir h3{font-size:clamp(30px,4.1vw,60px);font-weight:300;letter-spacing:-.04em;line-height:1.1}
+.alir p{color:var(--redup);max-width:40ch}
 .lubang{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.pita{height:100%;overflow:hidden;background:var(--pekat);color:var(--pa);transform:translateY(101%);pointer-events:none}
+.pita{height:100%;overflow:hidden;background:var(--pekat);color:#fff;transform:translateY(101%);pointer-events:none}
 .pita>div{height:100%;transform:translateY(-101%)}
 .pita,.pita>div{transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .pita.atas{transform:translateY(-101%)}.pita.atas>div{transform:translateY(101%)}
 .pita.langsung,.pita.langsung>div{transition:none}
 li.nyala .pita,li.nyala .pita>div{transform:none}
-.jln{display:flex;align-items:center;height:100%;width:max-content;font-size:min(5vw,8.500svh);font-weight:600;letter-spacing:-.035em;white-space:nowrap;animation:jln var(--lama,30s) linear infinite paused}
+.jln{display:flex;align-items:center;height:100%;width:max-content;font-size:clamp(26px,3.6vw,52px);font-weight:300;letter-spacing:-.04em;white-space:nowrap;animation:jln var(--lama,30s) linear infinite paused}
 li.nyala .jln{animation-play-state:running}
-.jln span{padding-right:.45em}
-.jln span::after{content:"";display:inline-block;width:.34em;height:.34em;border-radius:50%;background:currentColor;margin-left:.45em;vertical-align:.12em}
+.jln span{padding-right:36px}
+.jln canvas{flex:none;width:150px;height:64px;margin-right:36px;border-radius:32px;background:color-mix(in srgb,#fff 10%,transparent)}
 @keyframes jln{to{transform:translateX(-50%)}}
 
 /* proyek: korsel berlapis, latar ikut warna proyek (Depth Carousel) */
@@ -208,15 +210,14 @@ dialog::backdrop{background:#14171aeb}
   .jam{margin-top:0}
 }
 @media (max-width:700px),(max-aspect-ratio:1/1){
-  .hero{--w:clamp(136px,25svh,min(46vw,300px));justify-content:flex-end;padding:calc(max(56px,7svh) + var(--w)*1.36 + 14px) var(--tepi) 98px}
-  .hero h1{font-size:min(22.3vw,12.5svh)}
-  .data{max-width:none;margin-top:20px}
+  .hero{--w:clamp(136px,25svh,min(50vw,300px));display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(max(56px,7svh) + var(--w)*1.36 + 6px) var(--tepi) 98px}
+  .hero h1{font-size:min(21vw,11svh);line-height:.86;padding-top:16px}
+  .hero h1 .k{display:block}.hero h1 .k+.k{margin-left:0}
+  .kiri,.kanan{align-self:auto;justify-self:auto;padding-top:18px}
+  .kiri{font-size:17px}.kanan{gap:12px;padding-top:20px}
 }
 @media (max-width:700px){
   body{font-size:16px}
-  .data{flex-direction:column;gap:12px}
-  .data p{flex:none!important}
-  .data p:first-child{font-size:17px}
   .dok a{padding:0 13px;font-size:14px}
   .susun,.lajur{gap:10px}
   .ft span{padding:4px 10px;font-size:13px!important;left:6px;bottom:6px;max-width:calc(100% - 12px);border-radius:12px}
@@ -228,14 +229,11 @@ dialog::backdrop{background:#14171aeb}
   .pilih button{padding:0 12px}
 }
 @media (max-width:820px),(max-aspect-ratio:1/1){
-  #minat{min-height:0;padding-bottom:110px}
-  .alir{grid-auto-rows:auto}
-  .alir li{--t:clamp(74px,15vw,120px);grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--tepi) 22px;align-content:start}
-  .alir h3{font-size:min(10.500vw,72px);line-height:var(--t)}
-  .alir p{font-size:clamp(17px,2.500vw,21px)}
+  .alir li{--t:84px;grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding:0 var(--tepi) 22px;align-content:start}
+  .alir h3{height:var(--t);display:flex;align-items:center}
+  .alir p{max-width:56ch}
   .lubang{inset:0 0 auto;height:var(--t)}
-  .alir p{padding-top:8px}
-  .jln{font-size:min(8.500vw,58px)}
+  .jln span{padding-right:22px}.jln canvas{width:112px;height:50px;margin-right:22px}
   .krs{min-height:385px}
   #proyek{min-height:max(100svh,720px);padding-top:36px;gap:20px}
   .rin article{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
@@ -272,8 +270,8 @@ dialog::backdrop{background:#14171aeb}
 <section class="hero" id="atas">
   <button class="tema" id="tema" type="button"><span id="temaN">Siang</span><i aria-hidden="true"></i></button>
   <h1 aria-label="Ilham Cahya Purnama"><span class="k dekat" aria-hidden="true">Ilham</span><span class="k dekat" aria-hidden="true">Cahya</span><span class="k dekat" aria-hidden="true">Purnama</span></h1>
-  <div class="data">
-    <p>Mahasiswa S1 Fisika, FPMIPA UPI Bandung.<br>Tertarik pada <span class="sr">fisika, astronomi, komputasi dan data, instrumentasi, dan sains terapan.</span><span class="rot" id="rot" aria-hidden="true">fisika</span></p>
+  <p class="kiri">Mahasiswa S1 Fisika, FPMIPA UPI Bandung.<br>Tertarik pada <span class="sr">fisika, astronomi, komputasi dan data, instrumentasi, dan sains terapan.</span><span class="rot" id="rot" aria-hidden="true">fisika</span></p>
+  <div class="kanan">
     <p><b>Universitas Pendidikan Indonesia</b><span>S1 Fisika, sejak 2025</span></p>
     <p><b>SMA Negeri 1 Sariwangi</b><span>Kabupaten Tasikmalaya, lulus 2024</span></p>
   </div>
@@ -287,13 +285,13 @@ dialog::backdrop{background:#14171aeb}
 <section class="kutip"><div class="diam"><div class="bulat" aria-hidden="true"></div><blockquote id="kutip">Belajar bukan <br class="hp"><u class="hp"></u>hanya <br class="lp"><u class="lp"></u>memahami <br class="hp">apa yang <br class="lp">sudah <br class="hp"><u class="hp"></u>diketahui, <br class="lp"><u class="lp"></u>tetapi <br class="hp">juga berani <br class="lp"><br class="hp"><u class="hp"></u>mencari tahu <br class="hp">apa yang <br class="lp"><u class="lp"></u>belum <br class="hp"><u class="hp"></u>diketahui.</blockquote></div></section>
 
 <section id="minat">
-  <h2 class="tebal">Minat riset</h2>
+  <h2 id="hM">Minat riset</h2>
   <ul class="alir" id="alir">
     <li data-t="Mekanika klasik|Gelombang|Elektromagnetisme|Fisika modern|Kuantum"><h3>Fisika</h3><p>Mekanika klasik, gelombang, dan elektromagnetisme, sampai fisika modern dan kuantum.</p></li>
     <li data-t="Teleskop|Kuliah lapangan|Orbit planet|Astrofisika"><h3>Astronomi</h3><p>Pengamatan benda langit lewat teleskop di kuliah lapangan, mekanika orbit planet, dan astrofisika.</p></li>
     <li data-t="Pemodelan|Simulasi numerik|Analisis data|Web sains"><h3>Komputasi &amp; data</h3><p>Pemodelan dan simulasi numerik, analisis data, serta pengembangan web sains interaktif.</p></li>
     <li data-t="Elektronika analog|Kalibrasi sensor|Osiloskop|Eksperimen"><h3>Instrumentasi</h3><p>Rangkaian elektronika analog, kalibrasi sensor, pembacaan sinyal di osiloskop, dan eksperimen di laboratorium.</p></li>
-    <li data-t="Teori|Alat|Aplikasi"><h3>Sains terapan</h3><p>Memakai teori fisika untuk membuat alat dan aplikasi yang bisa dipakai banyak orang.</p></li>
+    <li data-t="Teori|Alat|Aplikasi"><h3>Sains terapan &amp; teknologi</h3><p>Memakai teori fisika untuk membuat alat dan aplikasi yang bisa dipakai banyak orang.</p></li>
   </ul>
 </section>
 
@@ -347,8 +345,8 @@ if(!diam&&matchMedia('(hover:hover)').matches)$$('.dekat').forEach(el=>{
 /* kartu nama di ujung tali (Lanyard): rantai titik dengan integrasi Verlet */
 (()=>{
   const hero=$('#atas'),krt=$('#kartu'),pita=$('#pita'),klip=$('#klip'),N=9;let P=[],L=0,W=0,H=0,tarik=null,ada=false,jln=false,tenang=0,lalu=0;
-  const susun=(awal)=>{const r=hero.getBoundingClientRect(),w=krt.offsetWidth,h=krt.offsetHeight,hp=innerWidth<=700||innerWidth/innerHeight<=1;
-    W=r.width;H=h;const ax=hp?W*.66:W-parseFloat(getComputedStyle(hero).paddingRight)-w*.62,jalur=hp?Math.max(56,innerHeight*.07):innerHeight*.17;L=(jalur+30)/(N-1);
+  const susun=(awal)=>{const r=hero.getBoundingClientRect(),h=krt.offsetHeight,hp=innerWidth<=700||innerWidth/innerHeight<=1;
+    W=r.width;H=h;const ax=W/2,jalur=Math.max(40,$('h1',hero).offsetTop-h-6);L=(jalur+30)/(N-1);
     pita.setAttribute('stroke-width',hp?15:20);
     P=[];for(let i=0;i<=N;i++){const s=i<N?i*L:(N-1)*L+h*.5,a=awal&&!diam?.5:0,x=ax+Math.sin(a)*s,y=-30+Math.cos(a)*s;P.push({x,y,px:x,py:y,m:i===0?0:i===N?.12:1})}
     gambar();bangun()};
@@ -383,7 +381,10 @@ function pasangGulir(){let tik=false;const f=()=>{tik=false;const vh=innerHeight
     /* p: 0 saat kutipan mulai masuk, 1 saat kalimat selesai; u: lingkaran membesar menjadi latar bagian berikutnya */
     const p=clamp((vh*.7-r.top)/(vh*1.2),0,1)*W.length;W.forEach((w,i)=>w.style.opacity=i<p?1:.14);
     const u=clamp((-r.top-vh*.58)/(vh*.66),0,1),R=bl.offsetWidth/2,x=bl.offsetLeft+R,y=bl.offsetTop+R,penuh=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,vh-y))/R+.05;
-    bl.style.transform=`translateY(${(clamp(r.top/vh,0,1)*22).toFixed(2)}svh) scale(${(1+(penuh-1)*u*u).toFixed(4)})`});
+    bl.style.transform=`translateY(${(clamp(r.top/vh,0,1)*22).toFixed(2)}svh) scale(${(1+(penuh-1)*u*u).toFixed(4)})`;
+    bl.style.opacity=(1-clamp((-r.top-vh*.98)/(vh*.3),0,1)).toFixed(3)});
+  /* judul minat naik huruf demi huruf (Scroll Float) */
+  {const h=$('#hM'),H=pecah(h);gulir.push(vh=>{const r=h.getBoundingClientRect();if(r.bottom<-150||r.top>vh+150)return;const p=(vh-r.top)/(vh*.45);H.forEach((c,i)=>{const k=1-clamp(p*1.5-i/H.length*.5,0,1);c.style.transform=k?`translateY(${(k*k*90).toFixed(1)}%) scaleY(${(1+k*.5).toFixed(3)})`:'';c.style.opacity=(1-k).toFixed(3)})})}
   $$('.tebal').forEach(h=>{const H=pecah(h);gulir.push(vh=>{const r=h.getBoundingClientRect();if(r.bottom<-50||r.top>vh+80)return;const p=(vh-r.top)/(vh*.5);H.forEach((s,i)=>s.style.fontVariationSettings=`"wght" ${Math.round(130+570*clamp(p*1.6-i/H.length*.6,0,1))}`)})});
   gulir.push(vh=>{const s=$('#susun'),r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/(r.height+vh);$$('.lajur',s).forEach((l,i)=>l.style.transform=i%2?`translateY(${(p*110).toFixed(1)}px)`:'')});
   pasangGulir()})();
@@ -405,12 +406,25 @@ function pasangGulir(){let tik=false;const f=()=>{tik=false;const vh=innerHeight
     setTimeout(()=>{lama.remove();sibuk=false},480+tua.length*20)},3300)})();
 
 /* minat (Flowing Menu): pita masuk dari sisi terdekat dengan kursor; di layar sentuh, baris di tengah layar yang dialiri */
-(()=>{const L=$$('#alir li');
-  L.forEach(l=>{const t=l.dataset.t.split('|'),b=document.createElement('div'),n=Math.ceil(12/t.length);b.className='lubang';b.ariaHidden='true';
-    b.innerHTML=`<div class="pita"><div><div class="jln" style="--lama:${n*t.length*2.6}s">${[...Array(n*2)].map(()=>t.map(x=>`<span>${x}</span>`).join('')).join('')}</div></div></div>`;l.append(b)});
+(()=>{const L=$$('#alir li'),lerp=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2,STOPS=[[255,66,56],[255,154,31],[245,217,10],[47,196,107],[31,182,232],[53,102,255],[138,63,252]];
+  const spek=(t,a=1)=>{const x=clamp(t,0,1)*6,i=Math.min(5,x|0),f=x-i,c=STOPS[i].map((v,k)=>Math.round(lerp(v,STOPS[i+1][k],f)));return`rgba(${c},${a})`};
+  const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,h]};
+  const garis=(c,w)=>{const g=c.createLinearGradient(w*.1,0,w*.9,0);for(let i=0;i<=6;i++)g.addColorStop(i/6,spek(i/6));return g};
+  const G=[
+    (c,w,h,t)=>{c.beginPath();for(let x=w*.1;x<=w*.9;x+=2){const s=(x/w-.1)/.8,y=h/2+Math.sin(s*Math.PI*3)*Math.cos(t*3.4)*h*.3;x===w*.1?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()},
+    (c,w,h,t)=>{const a=w*.33,e=.62,b=h*.32;c.beginPath();c.ellipse(w/2,h/2,a,b,0,0,TAU);c.stroke();let E=t;for(let i=0;i<5;i++)E-=(E-e*Math.sin(E)-t)/(1-e*Math.cos(E));c.fillStyle='#fff';c.beginPath();c.arc(w/2+a*e,h/2,4.5,0,TAU);c.fill();c.beginPath();c.arc(w/2+a*Math.cos(E),h/2-b*Math.sin(E),3,0,TAU);c.fill()},
+    (c,w,h,t)=>{for(let i=0;i<13;i++){const z=(i-6)/2.5,k=Math.exp(-z*z/2)*(.86+.14*Math.sin(t*2.6+i*1.9)),x=w*.14+i*w*.06;c.beginPath();c.moveTo(x,h*.8);c.lineTo(x,h*.8-k*h*.58);c.stroke()}},
+    (c,w,h,t)=>{c.beginPath();for(let i=0;i<=160;i++){const s=i/160*TAU,x=w/2+Math.sin(3*s+t*.8)*w*.34,y=h/2+Math.sin(2*s)*h*.32;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()},
+    (c,w,h,t)=>{const x=w*.62+Math.cos(t*3)*w*.14,n=18;c.beginPath();c.moveTo(w*.1,h/2);for(let i=0;i<=n;i++)c.lineTo(lerp(w*.16,x-16,i/n),h/2+(i%2?-1:1)*h*.13*(i>0&&i<n));c.lineTo(x-10,h/2);c.stroke();c.fillStyle='#fff';c.fillRect(x-10,h/2-10,20,20)}];
+  L.forEach(l=>{const t=[$('h3',l).innerHTML,...l.dataset.t.split('|')],b=document.createElement('div'),n=Math.ceil(8/t.length);b.className='lubang';b.ariaHidden='true';
+    b.innerHTML=`<div class="pita"><div><div class="jln" style="--lama:${n*t.length*4.6}s">${[...Array(n*2)].map(()=>t.map(x=>`<span>${x}</span><canvas></canvas>`).join('')).join('')}</div></div></div>`;l.append(b);l.cv=$$('canvas',b)});
+  /* gambar kecil hanya digambar selama ada pita yang terbuka */
+  let wkt=0,lalu=0,jln=false;
+  const lukis=(l,i)=>{const[c,w,h]=fit(l.cv[0]);if(!w)return;c.clearRect(0,0,w,h);c.strokeStyle=garis(c,w);c.lineWidth=2;c.lineCap=c.lineJoin='round';G[i](c,w,h,wkt);for(const v of l.cv.slice(1)){const k=v.getContext('2d');if(v.width!==l.cv[0].width||v.height!==l.cv[0].height){v.width=l.cv[0].width;v.height=l.cv[0].height}else k.clearRect(0,0,v.width,v.height);k.drawImage(l.cv[0],0,0)}};
+  const putar=t=>{const N=L.filter(l=>l.matches('.nyala')||l.sisa>t);if(!diam)wkt+=Math.min(.05,(t-lalu)/1000);lalu=t;N.forEach(l=>lukis(l,L.indexOf(l)));if(N.length&&!diam)requestAnimationFrame(putar);else jln=false};
   const sisi=(l,y)=>{const r=l.getBoundingClientRect();return y<r.top+r.height/2};
-  const buka=(l,dariAtas)=>{if(l.matches('.nyala'))return;const p=$('.pita',l);p.classList.add('langsung');p.classList.toggle('atas',dariAtas);p.offsetWidth;p.classList.remove('langsung');l.classList.add('nyala')};
-  const tutup=(l,keAtas)=>{if(!l.matches('.nyala'))return;$('.pita',l).classList.toggle('atas',keAtas);l.classList.remove('nyala')};
+  const buka=(l,dariAtas)=>{if(l.matches('.nyala'))return;const p=$('.pita',l);p.classList.add('langsung');p.classList.toggle('atas',dariAtas);p.offsetWidth;p.classList.remove('langsung');l.classList.add('nyala');if(!jln){jln=true;lalu=performance.now();requestAnimationFrame(putar)}};
+  const tutup=(l,keAtas)=>{if(!l.matches('.nyala'))return;$('.pita',l).classList.toggle('atas',keAtas);l.classList.remove('nyala');l.sisa=performance.now()+650};
   if(matchMedia('(hover:hover)').matches){L.forEach(l=>{l.addEventListener('pointerenter',e=>buka(l,sisi(l,e.clientY)));l.addEventListener('pointerleave',e=>tutup(l,sisi(l,e.clientY)))});return}
   let akhir=scrollY;const f=()=>{const turun=scrollY>=akhir,c=innerHeight*.45;akhir=scrollY;L.forEach(l=>{const r=l.getBoundingClientRect();r.top<=c&&r.bottom>c?buka(l,!turun):tutup(l,turun)})};addEventListener('scroll',f,{passive:true});f()})();
 
